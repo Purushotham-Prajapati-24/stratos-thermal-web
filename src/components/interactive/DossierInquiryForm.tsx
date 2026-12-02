@@ -194,10 +194,7 @@ export function DossierInquiryForm() {
     <Card className="p-0 overflow-hidden gap-0">
       <form id="dossier-console" onSubmit={handleSubmit} noValidate>
         <CardHeader className="border-b border-grid bg-elevated px-6 py-5 sm:px-8">
-          <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-primary-ink uppercase">
-            Technical Engagement Desk
-          </span>
-          <CardTitle className="mt-1 font-display text-2xl font-bold text-ink-primary">
+          <CardTitle className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
             Request Technical Dossier &amp; CAD Pack
           </CardTitle>
         </CardHeader>

@@ -4,11 +4,11 @@ import { Separator } from "@/components/ui/separator";
 
 const FOOTER_ROUTES = [
   { href: "/", label: "Overview" },
-  { href: "/technology", label: "Platforms & 4-Layer Core" },
+  { href: "/technology", label: "Architecture & 4-Layer Core" },
   { href: "/defense", label: "Defense & HAPS" },
-  { href: "/balloon-scope", label: "Balloon & Rockoon Scope" },
-  { href: "/validation", label: "Validation & IP Roadmap" },
-  { href: "/contact", label: "VNR VJIET Origin" },
+  { href: "/balloon-scope", label: "Balloon & Rockoon" },
+  { href: "/validation", label: "Validation & IP" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function TacticalFooter() {
@@ -20,11 +20,9 @@ export function TacticalFooter() {
             <p className="font-display text-lg font-bold tracking-tight text-ink-primary">
               Stratos Thermal Technologies
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-secondary">
-              Zero-power passive thermal shielding enclosures combining stratified
-              aerogel/IR barriers, Aluminum 3003 / AlSi10Mg TPMS lattices, and
-              latent Phase Change Material cores for extreme defense and
-              near-space payloads.
+            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ink-secondary">
+              Passive Aluminum 3003 / AlSi10Mg TPMS + PCM thermal containment for
+              stratospheric, UAV, and orbital electronics.
             </p>
             <div className="mt-5">
               <ActionButton href="/contact#dossier-console" variant="primary">
@@ -34,8 +32,8 @@ export function TacticalFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-secondary uppercase">
-              Platform Architecture
+            <p className="text-xs font-semibold text-ink-primary">
+              Pages
             </p>
             <ul className="mt-3 flex flex-col gap-2">
               {FOOTER_ROUTES.map((route) => (
@@ -52,33 +50,24 @@ export function TacticalFooter() {
           </div>
 
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-secondary uppercase">
-              Institutional Base &amp; Disclosure
+            <p className="text-xs font-semibold text-ink-primary">
+              Origin &amp; Data Disclosure
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-              Incubated at VNR Vignana Jyothi Institute of Engineering and
-              Technology (VNR VJIET), Pragathi Nagar, Bachupally, Hyderabad,
-              Telangana.
+              Incubated at VNR VJIET, Pragathi Nagar, Hyderabad, Telangana.
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-              Data Honesty Notice: Metrics tagged Design Target or Conceptual
-              represent non-flight-tested projections. Final commercial BOM and
-              pricing depend on DMLS vendor quotes and payload sizing.
+            <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
+              Metrics tagged Design Target or Conceptual are non-flight-tested
+              projections. Final commercial pricing depends on DMLS quotes.
             </p>
           </div>
         </div>
 
         <Separator className="my-8" />
 
-        <div className="flex flex-col justify-between gap-3 text-xs text-ink-muted md:flex-row md:items-center">
-          <p>
-            &copy; 2026 Stratos Thermal Technologies &middot; Incubated at VNR
-            VJIET, Hyderabad, Telangana
-          </p>
-          <p className="font-mono text-[11px]">
-            Founder &amp; Inventor: Pranay Rao Shirsat &middot; Patent Pending
-            Roadmap (2028 Grant Target)
-          </p>
+        <div className="flex flex-col justify-between gap-2 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <p>&copy; 2026 Stratos Thermal Technologies · VNR VJIET, Hyderabad</p>
+          <p>Inventor: Pranay Rao Shirsat · Provisional Patent Sept 2026</p>
         </div>
       </div>
     </footer>
