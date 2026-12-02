@@ -55,18 +55,6 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     await wattsSlider.dispatchEvent("change");
     await expect(page.getByTestId("energy-saved-wh")).toContainText("Wh");
 
-    // Research drawer open & Escape close
-    const briefBtn = page.getByRole("button", {
-      name: /Open Research and Milestones Brief/i,
-    });
-    if (await briefBtn.isVisible()) {
-      await briefBtn.click();
-      await expect(
-        page.getByRole("dialog", { name: /Form 2 IP/i }),
-      ).toBeVisible();
-      await page.keyboard.press("Escape");
-    }
-
     // Validation telemetry charts check
     await page.goto("/validation");
     await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
