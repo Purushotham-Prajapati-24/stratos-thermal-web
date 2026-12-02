@@ -35,12 +35,18 @@ export function DualZoneFlightChart() {
           <VerificationPill level="ILLUSTRATIVE_TARGET_PROFILE" />
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-4 font-mono text-[11px] font-medium">
-          <span className="text-nominal">
-            Stratos Regulated Core (+5C to +25C Window)
+        <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium">
+          <span className="inline-flex items-center gap-1.5 text-nominal">
+            <span className="size-2 rounded-full bg-nominal" aria-hidden="true" />
+            Stratos Regulated Core (+5C to +25C)
           </span>
-          <span className="text-critical">
-            External Boom Uninsulated Raw PCM (-60C Flash Freeze)
+          <span className="inline-flex items-center gap-1.5 text-critical">
+            <span className="size-2 rounded-full bg-critical" aria-hidden="true" />
+            Uninsulated Raw PCM Boom (-60C)
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-cold">
+            <span className="size-2 rounded-full bg-cold" aria-hidden="true" />
+            Ambient
           </span>
         </div>
 
@@ -77,7 +83,8 @@ export function DualZoneFlightChart() {
                   contentStyle={{
                     backgroundColor: "var(--surface)",
                     border: "1px solid var(--border-strong)",
-                    borderRadius: "0px",
+                    borderRadius: "8px",
+                    boxShadow: "var(--card-shadow)",
                     fontFamily: "var(--font-mono)",
                     fontSize: "11px",
                     color: "var(--ink-primary)",
@@ -111,17 +118,16 @@ export function DualZoneFlightChart() {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex h-full items-center justify-center font-mono text-xs text-ink-muted">
-              INITIALIZING FLIGHT PROFILE...
+            <div className="flex h-full items-center justify-center text-xs text-ink-muted">
+              Loading flight profile...
             </div>
           )}
         </div>
       </div>
 
-      <p className="mt-4 border-t border-grid pt-3 font-mono text-[11px] leading-relaxed text-ink-secondary">
-        Illustrative 4-hour nominal flight target comparing protected core
-        against uninsulated control boom. Empirical ΔT will be captured on
-        STRATOS-DUAL suborbital balloon flights.
+      <p className="mt-4 border-t border-grid pt-3 text-xs leading-relaxed text-ink-secondary">
+        Illustrative 4-hour flight target comparing protected core against
+        uninsulated control boom prior to empirical STRATOS-DUAL flights.
       </p>
     </div>
   );

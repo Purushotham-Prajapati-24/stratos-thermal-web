@@ -11,7 +11,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { EngineeringAssetSlot } from "@/components/ui/EngineeringAssetSlot";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { VerificationPill } from "@/components/ui/VerificationPill";
 import {
   MATLAB_CAPTION_DISCLOSURE,
@@ -20,14 +27,15 @@ import {
 import { cn } from "@/lib/cn";
 import { useIsHydrated } from "@/lib/use-is-hydrated";
 
+const KEY_STEP_INDICES = new Set([0, 2, 4, 6, 8, 10, 12]);
+
 /**
- * Chart A: MATLAB 20 mm periodic aluminum-PCM lattice transient melt-spread plot.
+ * Chart A: MATLAB 20 mm periodic aluminum-PCM lattice transient melt-spread plot
+ * with presentation-ready series legend and inspectable step table view.
  */
 export function MatlabHeatSpreadChart() {
   const mounted = useIsHydrated();
-  const [viewMode, setViewMode] = useState<"interactive" | "asset">(
-    "interactive",
-  );
+  const [viewMode, setViewMode] = useState<"chart" | "table">("chart");
 
   return (
     <div className="flex flex-col justify-between rounded-lg border border-grid bg-surface p-5 shadow-[var(--card-shadow)] sm:p-6">
@@ -44,41 +52,84 @@ export function MatlabHeatSpreadChart() {
           <VerificationPill level="MATLAB_HEAT_SPREAD_MODEL" />
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs font-medium text-ink-secondary">
-            t = 58.0 s &middot; 99.7% Melted &middot; T_peak = 109.3C
-          </span>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <span className="inline-flex items-center gap-1.5 text-primary-ink">
+              <span className="size-2 rounded-full bg-primary-ink" aria-hidden="true" />
+              Melt Fraction (%)
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-cold">
+              <span className="size-2 rounded-full bg-cold" aria-hidden="true" />
+              Peak Temp (C)
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-nominal">
+              <span className="size-2 rounded-full bg-nominal" aria-hidden="true" />
+              Mid-Plane (C)
+            </span>
+          </div>
+
           <div className="flex gap-1.5">
             <button
               type="button"
-              onClick={() => setViewMode("interactive")}
+              onClick={() => setViewMode("chart")}
               className={cn(
-                "rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer",
-                viewMode === "interactive"
+                "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                viewMode === "chart"
                   ? "border-primary bg-primary/10 text-primary-ink"
                   : "border-grid bg-canvas text-ink-secondary hover:border-strong",
               )}
             >
-              Live Telemetry
+              Plot View
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("asset")}
+              onClick={() => setViewMode("table")}
               className={cn(
-                "rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer",
-                viewMode === "asset"
+                "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                viewMode === "table"
                   ? "border-primary bg-primary/10 text-primary-ink"
                   : "border-grid bg-canvas text-ink-secondary hover:border-strong",
               )}
             >
-              Figure Asset
+              Data Table
             </button>
           </div>
         </div>
 
         <div className="mt-4">
-          {viewMode === "asset" ? (
-            <EngineeringAssetSlot assetId="fig5_matlab" />
+          {viewMode === "table" ? (
+            <div className="h-[320px] overflow-auto rounded-md border border-grid bg-canvas">
+              <Table>
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="px-3.5">Time (s)</TableHead>
+                    <TableHead className="px-3.5">Melted (%)</TableHead>
+                    <TableHead className="px-3.5">Peak Temp (C)</TableHead>
+                    <TableHead className="px-3.5">Mid-Plane (C)</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="font-mono text-xs">
+                  {MATLAB_HEAT_SPREAD_SERIES.filter((_, i) =>
+                    KEY_STEP_INDICES.has(i),
+                  ).map((row) => (
+                    <TableRow key={row.timeSec}>
+                      <TableCell className="px-3.5 py-2.5 font-medium text-ink-primary">
+                        {row.timeSec.toFixed(1)} s
+                      </TableCell>
+                      <TableCell className="px-3.5 py-2.5 text-primary-ink font-semibold">
+                        {row.meltFractionPct.toFixed(1)}%
+                      </TableCell>
+                      <TableCell className="px-3.5 py-2.5 text-cold">
+                        {row.peakTempC.toFixed(1)} C
+                      </TableCell>
+                      <TableCell className="px-3.5 py-2.5 text-nominal">
+                        {row.midPlaneTempC.toFixed(1)} C
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           ) : (
             <div className="h-[320px] w-full rounded-md border border-grid bg-canvas p-3">
               {mounted ? (
@@ -116,7 +167,8 @@ export function MatlabHeatSpreadChart() {
                       contentStyle={{
                         backgroundColor: "var(--surface)",
                         border: "1px solid var(--border-strong)",
-                        borderRadius: "0px",
+                        borderRadius: "8px",
+                        boxShadow: "var(--card-shadow)",
                         fontFamily: "var(--font-mono)",
                         fontSize: "11px",
                         color: "var(--ink-primary)",
@@ -153,8 +205,8 @@ export function MatlabHeatSpreadChart() {
                   </ComposedChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex h-full items-center justify-center font-mono text-xs text-ink-muted">
-                  INITIALIZING TELEMETRY PLOT...
+                <div className="flex h-full items-center justify-center text-xs text-ink-muted">
+                  Loading telemetry plot...
                 </div>
               )}
             </div>
@@ -162,7 +214,7 @@ export function MatlabHeatSpreadChart() {
         </div>
       </div>
 
-      <p className="mt-4 border-t border-grid pt-3 font-mono text-[11px] leading-relaxed text-ink-secondary">
+      <p className="mt-4 border-t border-grid pt-3 text-xs leading-relaxed text-ink-secondary">
         {MATLAB_CAPTION_DISCLOSURE}
       </p>
     </div>
