@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 const ROUTES = [
   "/",
   "/technology",
+  "/cutaway",
   "/defense",
   "/balloon-scope",
   "/validation",
@@ -50,9 +51,55 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     await expect(page.getByText("Pranay Rao", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Mechanical Engineer", { exact: true }).first()).toBeVisible();
 
-    // Cutaway mode toggle
+    // Cutaway mode toggle & interactive 3D workbench controls
     await page.getByRole("tab", { name: /Mode 1: Ascent Charging/i }).click();
     await expect(page.getByText("+15C to +30C Endothermic Melt")).toBeVisible();
+    const workbench = page.getByTestId("stratos-3d-workbench");
+    await expect(workbench).toBeVisible();
+    await expect(workbench.locator("canvas")).toBeVisible();
+
+    const treeBtnHome = workbench.locator(".cad-drawer-btn");
+    if (await treeBtnHome.isVisible()) await treeBtnHome.click();
+    await expect(
+      workbench.locator('button[data-phase="liquid"]'),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Verify dedicated /cutaway workstation controls
+    await page.goto("/cutaway");
+    const fullWorkbench = page.getByTestId("stratos-3d-workbench");
+    await expect(fullWorkbench).toBeVisible();
+    await expect(fullWorkbench.locator("canvas")).toBeVisible();
+
+    const treeBtnFull = fullWorkbench.locator(".cad-drawer-btn");
+    if (await treeBtnFull.isVisible()) await treeBtnFull.click();
+
+    const insEye = fullWorkbench.getByRole("button", {
+      name: /Hide outer insulation shell/i,
+    });
+    await insEye.click();
+    await expect(
+      fullWorkbench.getByRole("button", {
+        name: /Show outer insulation shell/i,
+      }),
+    ).toHaveAttribute("aria-pressed", "false");
+
+    const solidBtn = fullWorkbench.locator('button[data-phase="solid"]');
+    const liquidBtn = fullWorkbench.locator('button[data-phase="liquid"]');
+    await liquidBtn.click();
+    await expect(liquidBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(solidBtn).toHaveAttribute("aria-pressed", "false");
+
+    await fullWorkbench.getByLabel("Edges").uncheck();
+    await expect(fullWorkbench.getByLabel("Edges")).not.toBeChecked();
+
+    if (await treeBtnFull.isVisible()) await treeBtnFull.click();
+
+    await fullWorkbench.locator('button[data-view="front"]').click();
+    const perspBtn = fullWorkbench.locator('button[title="Toggle perspective (P)"]');
+    await perspBtn.click();
+    await expect(perspBtn).toHaveAttribute("aria-pressed", "true");
+
+    await page.goto("/");
 
     // Heater sandbox interaction
     const wattsSlider = page.locator("#legacy-heater-watts");
@@ -202,7 +249,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       expect(lowContrastElements).toEqual([]);
     };
 
-    // Verify Light Mode stays active across all 8 routes and passes WCAG contrast checks
+    // Verify Light Mode stays active across all 9 routes and passes WCAG contrast checks
     for (const route of ROUTES) {
       await page.goto(route);
       await expect(html).toHaveAttribute("data-theme", "light");
@@ -220,6 +267,8 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       "background-color",
       "rgb(11, 12, 14)",
     );
+    await checkContrastOnPage();
+    await page.goto("/cutaway");
     await checkContrastOnPage();
   });
 
@@ -240,6 +289,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     expect(sitemapRes.status()).toBe(200);
     const sitemapBody = await sitemapRes.text();
     expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/technology");
+    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/cutaway");
     expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/validation");
     expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/compare");
     expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/glossary");

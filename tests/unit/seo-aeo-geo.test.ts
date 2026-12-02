@@ -7,6 +7,7 @@ import {
   BALLOON_FAQS,
   COMPARE_FAQS,
   CONTACT_FAQS,
+  CUTAWAY_FAQS,
   DEFENSE_FAQS,
   GLOSSARY_FAQS,
   HOME_FAQS,
@@ -29,6 +30,7 @@ import {
 const FAQ_MAP: Record<RoutePath, readonly FaqEntry[]> = {
   "/": HOME_FAQS,
   "/technology": TECHNOLOGY_FAQS,
+  "/cutaway": CUTAWAY_FAQS,
   "/defense": DEFENSE_FAQS,
   "/balloon-scope": BALLOON_FAQS,
   "/validation": VALIDATION_FAQS,
@@ -43,8 +45,8 @@ describe("SEO, GEO & AEO Governance Verification", () => {
     assert.equal(SITE_URL, "https://stratos-thermal-web.vercel.app");
   });
 
-  it("enforces title (45-62 chars), description (130-160 chars), and answer-first bounds across all 8 routes", () => {
-    assert.equal(ALL_ROUTE_PATHS.length, 8);
+  it("enforces title (45-62 chars), description (130-160 chars), and answer-first bounds across all 9 routes", () => {
+    assert.equal(ALL_ROUTE_PATHS.length, 9);
 
     for (const route of ALL_ROUTE_PATHS) {
       const spec = ROUTE_AEO_SPECS[route];
@@ -138,7 +140,7 @@ describe("SEO, GEO & AEO Governance Verification", () => {
       if (route === "/validation") {
         assert.ok(types.has("Dataset"));
       }
-      if (route === "/" || route === "/technology") {
+      if (route === "/" || route === "/technology" || route === "/cutaway") {
         assert.ok(types.has("ProductModel"));
       }
       if (spec.listItems && spec.listItems.length > 0) {
