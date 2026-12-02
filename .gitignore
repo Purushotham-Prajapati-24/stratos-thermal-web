@@ -27,3 +27,4 @@ Thumbs.db
 next-env.d.ts
 
 .agents
+*.pdf
