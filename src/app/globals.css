@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  --canvas: #0B0C0E;
+  --surface: #121417;
+  --surface-elevated: #181B20;
+  --border-grid: #262A31;
+  --border-strong: #3A404B;
+  --ink-primary: #F0EFEA;
+  --ink-secondary: #9CA1AA;
+  --ink-muted: #8B93A1;
+  --primary: #F56A28;
+  --primary-hover: #FF7E3F;
+  --primary-ink: #FF8243;
+  --on-primary: #0B0C0E;
+  --telemetry-cold: #78B7D0;
+  --telemetry-critical: #F06469;
+  --telemetry-nominal: #3FB984;
+  --grid-line: rgba(139, 147, 161, 0.14);
+  --header-backdrop: rgba(11, 12, 14, 0.88);
+  --scrim-backdrop: rgba(11, 12, 14, 0.78);
+  --row-highlight: rgba(245, 106, 40, 0.11);
+  --spotlight-fill: rgba(245, 106, 40, 0.12);
+  --spotlight-edge: rgba(255, 130, 67, 0.34);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px -18px rgba(0, 0, 0, 0.65);
+
+  --background: var(--canvas);
+  --foreground: var(--ink-primary);
+  --card: var(--surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink-primary);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-elevated);
+  --accent-foreground: var(--ink-primary);
+  --destructive: var(--telemetry-critical);
+  --border: var(--border-grid);
+  --input: var(--border-strong);
+  --ring: var(--primary);
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --canvas: #F2F1EC;
+  --surface: #FAF9F5;
+  --surface-elevated: #E6E5DE;
+  --border-grid: #C9CBD3;
+  --border-strong: #8D93A0;
+  --ink-primary: #101318;
+  --ink-secondary: #2F3640;
+  --ink-muted: #474F5B;
+  --primary: #C03C06;
+  --primary-hover: #9E2F03;
+  --primary-ink: #A63304;
+  --on-primary: #FAF9F5;
+  --telemetry-cold: #09577A;
+  --telemetry-critical: #AD171D;
+  --telemetry-nominal: #0B663C;
+  --grid-line: rgba(47, 54, 64, 0.14);
+  --header-backdrop: rgba(242, 241, 236, 0.9);
+  --scrim-backdrop: rgba(16, 19, 24, 0.48);
+  --row-highlight: rgba(192, 60, 6, 0.09);
+  --spotlight-fill: rgba(192, 60, 6, 0.08);
+  --spotlight-edge: rgba(166, 51, 4, 0.28);
+  --card-shadow: 0 1px 2px rgba(16, 19, 24, 0.05), 0 14px 30px -18px rgba(16, 19, 24, 0.14);
+
+  --background: var(--canvas);
+  --foreground: var(--ink-primary);
+  --card: var(--surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink-primary);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-elevated);
+  --accent-foreground: var(--ink-primary);
+  --destructive: var(--telemetry-critical);
+  --border: var(--border-grid);
+  --input: var(--border-strong);
+  --ring: var(--primary);
+  --radius: 0.5rem;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-elevated);
+  --color-grid: var(--border-grid);
+  --color-strong: var(--border-strong);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-on-primary: var(--on-primary);
+  --color-cold: var(--telemetry-cold);
+  --color-critical: var(--telemetry-critical);
+  --color-nominal: var(--telemetry-nominal);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+.telemetry-grid-bg {
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.stratos-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-grid);
+  outline: none;
+  cursor: pointer;
+}
+
+.stratos-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--primary);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.stratos-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.stratos-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--primary);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
