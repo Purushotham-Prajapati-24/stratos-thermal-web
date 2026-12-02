@@ -6,6 +6,8 @@ const ROUTES = [
   "/defense",
   "/balloon-scope",
   "/validation",
+  "/compare",
+  "/glossary",
   "/contact",
 ];
 
@@ -163,7 +165,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
 
         const failures: string[] = [];
         const nodes = document.querySelectorAll(
-          "h1, h2, h3, p, a, button, label, span, th, td, dt, dd",
+          "h1, h2, h3, p, a, button, label, span, th, td, dt, dd, summary, dfn, time",
         );
 
         for (const el of nodes) {
@@ -200,15 +202,8 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       expect(lowContrastElements).toEqual([]);
     };
 
-    // Verify Light Mode stays active across all 6 routes and passes WCAG contrast checks
-    for (const route of [
-      "/",
-      "/technology",
-      "/defense",
-      "/balloon-scope",
-      "/validation",
-      "/contact",
-    ]) {
+    // Verify Light Mode stays active across all 8 routes and passes WCAG contrast checks
+    for (const route of ROUTES) {
       await page.goto(route);
       await expect(html).toHaveAttribute("data-theme", "light");
       await expect(page.locator("body")).toHaveCSS(
@@ -226,5 +221,129 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       "rgb(11, 12, 14)",
     );
     await checkContrastOnPage();
+  });
+
+  test("delivers valid SEO metadata, OpenGraph cards, AEO/GEO DOM structures, JSON-LD, robots, sitemap, and llms.txt", async ({
+    page,
+    request,
+  }) => {
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsBody = await robotsRes.text();
+    expect(robotsBody).toContain("Disallow: /api/");
+    expect(robotsBody).toContain("User-Agent: GPTBot");
+    expect(robotsBody).toContain(
+      "Sitemap: https://stratos-thermal-web.vercel.app/sitemap.xml",
+    );
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapBody = await sitemapRes.text();
+    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/technology");
+    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/validation");
+    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/compare");
+    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/glossary");
+
+    const feedRes = await request.get("/feed.xml");
+    expect(feedRes.status()).toBe(200);
+    expect(feedRes.headers()["content-type"]).toContain("rss+xml");
+    expect(await feedRes.text()).toContain("Stratos Thermal Technologies");
+
+    const indexNowRes = await request.get("/7c4e9b2a1f8d4e60a3c5b9e2d1f7a408.txt");
+    expect(indexNowRes.status()).toBe(200);
+    expect((await indexNowRes.text()).trim()).toBe(
+      "7c4e9b2a1f8d4e60a3c5b9e2d1f7a408",
+    );
+
+    const homeHeadersRes = await request.get("/");
+    expect(homeHeadersRes.headers()["x-indexnow-key"]).toBe(
+      "7c4e9b2a1f8d4e60a3c5b9e2d1f7a408",
+    );
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    expect(await llmsRes.text()).toContain(
+      "https://stratos-thermal-web.vercel.app/llms-full.txt",
+    );
+
+    const llmsFullRes = await request.get("/llms-full.txt");
+    expect(llmsFullRes.status()).toBe(200);
+    expect(await llmsFullRes.text()).toContain("MATLAB");
+
+    const readmeHeaderRes = await request.get("/images/README.txt");
+    expect(readmeHeaderRes.headers()["x-robots-tag"]).toContain("noindex");
+
+    const seenTitles = new Set<string>();
+
+    for (const route of ROUTES) {
+      await page.goto(route);
+
+      const title = await page.title();
+      expect(title.length).toBeGreaterThanOrEqual(40);
+      expect(title.length).toBeLessThanOrEqual(65);
+      expect(seenTitles.has(title)).toBe(false);
+      seenTitles.add(title);
+
+      const canonical = await page
+        .locator('link[rel="canonical"]')
+        .getAttribute("href");
+      const expectedCanonical =
+        route === "/"
+          ? "https://stratos-thermal-web.vercel.app"
+          : `https://stratos-thermal-web.vercel.app${route}`;
+      expect(canonical).toBe(expectedCanonical);
+
+      const description = await page
+        .locator('meta[name="description"]')
+        .getAttribute("content");
+      expect(description?.length ?? 0).toBeGreaterThanOrEqual(120);
+
+      const ogImageHref = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute("content");
+      expect(ogImageHref).toBeTruthy();
+
+      const ogUrl = new URL(ogImageHref!);
+      const ogImgRes = await request.get(ogUrl.pathname);
+      expect(ogImgRes.status()).toBe(200);
+      expect(ogImgRes.headers()["content-type"]).toContain("image/png");
+
+      await expect(page.locator("h1")).toHaveCount(1);
+      expect(await page.locator("h2").count()).toBeGreaterThanOrEqual(2);
+      expect(await page.locator("[data-aeo-summary='true']").count()).toBe(1);
+      expect(await page.locator("dfn").count()).toBeGreaterThanOrEqual(1);
+      expect(await page.locator('a[rel="author"]').count()).toBeGreaterThanOrEqual(
+        1,
+      );
+      expect(await page.locator("time[datetime]").count()).toBeGreaterThanOrEqual(
+        2,
+      );
+      expect(await page.locator("details summary").count()).toBeGreaterThanOrEqual(
+        3,
+      );
+
+      if (route !== "/") {
+        await expect(
+          page.locator('nav[aria-label="Breadcrumb"]'),
+        ).toBeVisible();
+      }
+
+      const jsonLdBlocks = await page
+        .locator('script[type="application/ld+json"]')
+        .allTextContents();
+      expect(jsonLdBlocks.length).toBeGreaterThanOrEqual(2);
+      const parsedTypes = new Set<string>();
+      for (const raw of jsonLdBlocks) {
+        const parsed = JSON.parse(raw) as {
+          "@graph"?: Array<{ "@type"?: string }>;
+        };
+        for (const node of parsed["@graph"] ?? []) {
+          if (node["@type"]) parsedTypes.add(node["@type"]);
+        }
+      }
+      expect(parsedTypes.has("Organization")).toBe(true);
+      expect(parsedTypes.has("BreadcrumbList")).toBe(true);
+      expect(parsedTypes.has("FAQPage")).toBe(true);
+    }
   });
 });
