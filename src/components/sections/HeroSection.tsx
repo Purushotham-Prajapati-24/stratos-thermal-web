@@ -5,7 +5,8 @@ import { TelemetryMetric } from "@/components/ui/TelemetryMetric";
 import { HERO_METRICS } from "@/data/metrics";
 
 /**
- * Clean 7/5 hero pairing direct typography with verified 1.5U thermal metrics.
+ * Clean 7/5 hero pairing direct typography, legible founder attribution,
+ * and verified 1.5U baseline telemetry.
  */
 export function HeroSection() {
   return (
@@ -43,6 +44,21 @@ export function HeroSection() {
               <ActionButton href="/technology#cutaway" variant="secondary">
                 Explore 4-Layer Architecture
               </ActionButton>
+            </div>
+
+            <div className="mt-8 inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-grid pt-4 text-sm">
+              <span className="font-display font-bold text-ink-primary">
+                Pranay Rao
+              </span>
+              <span className="text-ink-muted" aria-hidden="true">
+                &middot;
+              </span>
+              <span className="font-medium text-primary-ink">
+                Mechanical Engineer
+              </span>
+              <span className="text-ink-secondary">
+                &middot; Founder &amp; Lead Inventor
+              </span>
             </div>
           </div>
 

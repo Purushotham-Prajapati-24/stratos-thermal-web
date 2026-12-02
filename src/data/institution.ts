@@ -7,7 +7,7 @@ export const IP_ROADMAP_MILESTONES: readonly IpMilestone[] = [
     statusLabel: "Priority Anchor",
     details: [
       "Zero-Power Passive Thermal Regulation Apparatus and Enclosure for High-Altitude Stratospheric Payloads",
-      "Sole Inventor: Pranay Rao Shirsat (Hyderabad)",
+      "Sole Inventor: Pranay Rao, Mechanical Engineer (Hyderabad)",
       "Establishes 12-month statutory priority across the stratified shell, Al/TPMS skeleton, and PCM core.",
     ],
     verification: "PROVISIONAL_SPEC",

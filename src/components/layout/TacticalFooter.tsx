@@ -32,9 +32,7 @@ export function TacticalFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-semibold text-ink-primary">
-              Pages
-            </p>
+            <p className="text-xs font-semibold text-ink-primary">Pages</p>
             <ul className="mt-3 flex flex-col gap-2">
               {FOOTER_ROUTES.map((route) => (
                 <li key={route.href}>
@@ -51,14 +49,22 @@ export function TacticalFooter() {
 
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold text-ink-primary">
-              Origin &amp; Data Disclosure
+              Lead Engineer &amp; Origin
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+            <div className="mt-3">
+              <p className="font-display text-sm font-bold text-ink-primary">
+                Pranay Rao
+              </p>
+              <p className="text-xs font-medium text-primary-ink">
+                Mechanical Engineer &middot; Founder &amp; Inventor
+              </p>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
               Incubated at VNR VJIET, Pragathi Nagar, Hyderabad, Telangana.
             </p>
-            <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
               Metrics tagged Design Target or Conceptual are non-flight-tested
-              projections. Final commercial pricing depends on DMLS quotes.
+              projections. Final pricing depends on DMLS quotes.
             </p>
           </div>
         </div>
@@ -66,8 +72,8 @@ export function TacticalFooter() {
         <Separator className="my-8" />
 
         <div className="flex flex-col justify-between gap-2 text-xs text-ink-muted sm:flex-row sm:items-center">
-          <p>&copy; 2026 Stratos Thermal Technologies · VNR VJIET, Hyderabad</p>
-          <p>Inventor: Pranay Rao Shirsat · Provisional Patent Sept 2026</p>
+          <p>&copy; 2026 Stratos Thermal Technologies &middot; VNR VJIET, Hyderabad</p>
+          <p>Pranay Rao &middot; Mechanical Engineer &middot; Provisional Patent Sept 2026</p>
         </div>
       </div>
     </footer>

@@ -20,7 +20,7 @@ export default function OpenGraphImage() {
           backgroundColor: "#0B0C0E",
           color: "#F0EFEA",
           padding: "64px",
-          border: "8px solid #262A31",
+          border: "6px solid #262A31",
           fontFamily: "sans-serif",
         }}
       >
@@ -35,49 +35,47 @@ export default function OpenGraphImage() {
         >
           <span
             style={{
-              fontSize: 22,
-              letterSpacing: "0.14em",
-              color: "#F56A28",
+              fontSize: 24,
+              color: "#FF8243",
               fontWeight: 700,
             }}
           >
-            STRATOS THERMAL TECHNOLOGIES
+            Stratos Thermal Technologies
           </span>
-          <span style={{ fontSize: 18, color: "#78B7D0" }}>
-            TRL 3-4 | VNR VJIET HYDERABAD
+          <span style={{ fontSize: 19, color: "#78B7D0" }}>
+            Pranay Rao · Mechanical Engineer · VNR VJIET Hyderabad
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: 56,
+              fontSize: 54,
               fontWeight: 800,
-              lineHeight: 1.05,
-              textTransform: "uppercase",
+              lineHeight: 1.06,
             }}
           >
             Zero-Power Thermal Shielding From Within
           </div>
           <div style={{ fontSize: 24, color: "#9CA1AA" }}>
-            Aluminum 3003 TPMS Gyroid + 220 kJ/kg PCM Containment for -50C to
-            -75C Defense &amp; Near-Space Payloads
+            Aluminum 3003 TPMS Gyroid &amp; 220 kJ/kg Latent PCM Containment for
+            -50C to -75C Near-Space &amp; Defense Payloads
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: "32px",
+            gap: "36px",
             borderTop: "2px solid #262A31",
             paddingTop: "24px",
             fontSize: 20,
             color: "#3FB984",
           }}
         >
-          <span>0 W Active Draw [PROVISIONAL SPEC]</span>
-          <span>1.5U Modular Bay [CAD ARCHITECTURE]</span>
-          <span>99.7% Melted at 58.0 s [MATLAB MODEL]</span>
+          <span>0 W Active Draw (Provisional Spec)</span>
+          <span>1.5U Modular Bay (CAD Architecture)</span>
+          <span>99.7% Melted at 58.0 s (MATLAB Model)</span>
         </div>
       </div>
     ),

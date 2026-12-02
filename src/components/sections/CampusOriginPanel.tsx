@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { VNR_VJIET_ORIGIN } from "@/data/institution";
@@ -6,6 +7,22 @@ export function CampusOriginPanel() {
   return (
     <Card className="h-full justify-between p-0 gap-0">
       <CardHeader className="p-6 pb-4 sm:p-8 sm:pb-5">
+        <div className="mb-5 rounded-md border border-grid bg-canvas p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-display text-lg font-bold text-ink-primary">
+                Pranay Rao
+              </p>
+              <p className="text-sm font-medium text-primary-ink">
+                Mechanical Engineer
+              </p>
+            </div>
+            <Badge variant="outline" className="text-xs">
+              Founder &amp; Inventor
+            </Badge>
+          </div>
+        </div>
+
         <span className="text-xs font-semibold text-cold">
           Institutional R&amp;D Origin Base
         </span>
@@ -54,8 +71,7 @@ export function CampusOriginPanel() {
       <CardFooter className="flex-col items-start px-6 py-5 sm:px-8">
         <Separator className="mb-4" />
         <p className="text-xs leading-relaxed text-ink-muted">
-          Inventor: Pranay Rao Shirsat &middot; Form 2 Provisional Patent drafted
-          9 September 2026 in Hyderabad.
+          Form 2 Provisional Patent drafted 9 September 2026 in Hyderabad.
         </p>
       </CardFooter>
     </Card>

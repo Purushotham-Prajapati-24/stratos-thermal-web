@@ -44,7 +44,8 @@ export function buildOrganizationJsonLd() {
         url: SITE_URL,
         founder: {
           "@type": "Person",
-          name: "Pranay Rao Shirsat",
+          name: "Pranay Rao",
+          jobTitle: "Mechanical Engineer",
         },
         address: {
           "@type": "PostalAddress",

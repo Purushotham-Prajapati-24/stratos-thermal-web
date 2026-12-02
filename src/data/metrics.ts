@@ -70,23 +70,23 @@ export const ENVIRONMENTAL_BOTTLENECK_PILLARS = [
 
 export const ECOSYSTEM_TRUST_ITEMS = [
   {
+    name: "Pranay Rao · Mechanical Engineer",
+    detail: "Founder & Lead Inventor · Stratos Thermal Technologies",
+    tone: "primary" as const,
+  },
+  {
     name: "VNR VJIET Hyderabad",
     detail: "NAAC A++ (3.68/4.0) · NIRF 151-200 · VJ-Hub & MSME VJTBI",
     tone: "cold" as const,
   },
   {
     name: "Form 2 Provisional Patent",
-    detail: "Drafted 9 Sept 2026 by Pranay Rao Shirsat (Hyderabad)",
+    detail: "Drafted 9 Sept 2026 in Hyderabad · 12-month priority",
     tone: "primary" as const,
   },
   {
-    name: "TIFR Balloon Corridor",
-    detail: "Hyderabad 25-35 km equatorial near-space recovery zone",
+    name: "TIFR & iDEX Pathways",
+    detail: "25-35 km Hyderabad corridor · SPARK & IN-SPACe aligned",
     tone: "cold" as const,
-  },
-  {
-    name: "iDEX & IN-SPACe Aligned",
-    detail: "Structured for SPARK (Rs 1.5 Cr), Prime & Space Seed tracks",
-    tone: "primary" as const,
   },
 ] as const;
