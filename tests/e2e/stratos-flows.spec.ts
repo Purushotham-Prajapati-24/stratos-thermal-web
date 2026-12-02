@@ -40,10 +40,13 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     });
   }
 
-  test("interactive cutaway mode, heater sandbox, research drawer, and inquiry receipt work end-to-end", async ({
+  test("interactive cutaway mode, heater sandbox, charts table, engineer attribution, and inquiry receipt work end-to-end", async ({
     page,
   }) => {
     await page.goto("/");
+
+    await expect(page.getByText("Pranay Rao", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Mechanical Engineer", { exact: true }).first()).toBeVisible();
 
     // Cutaway mode toggle
     await page.getByRole("tab", { name: /Mode 1: Ascent Charging/i }).click();
@@ -55,12 +58,16 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     await wattsSlider.dispatchEvent("change");
     await expect(page.getByTestId("energy-saved-wh")).toContainText("Wh");
 
-    // Validation telemetry charts check
+    // Validation telemetry charts & data table check
     await page.goto("/validation");
     await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
+    await page.getByRole("button", { name: "Data Table" }).click();
+    await expect(page.getByRole("cell", { name: "58.0 s" })).toBeVisible();
 
-    // Dossier form submission
+    // Dossier form & engineer origin attribution
     await page.goto("/contact");
+    await expect(page.getByText("Pranay Rao").first()).toBeVisible();
+    await expect(page.getByText("Mechanical Engineer").first()).toBeVisible();
     await page.fill("#inquiry-name", "Vikramaditya Nair");
     await page.fill("#inquiry-org", "Hyderabad Aero Systems");
     await page.fill("#inquiry-email", "vikram@hyderabadaero.example");
