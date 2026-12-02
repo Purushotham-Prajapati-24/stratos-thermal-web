@@ -1,6 +1,4 @@
-import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { VerificationPill } from "@/components/ui/VerificationPill";
 import {
@@ -13,19 +11,19 @@ export function IpGrantRoadmap() {
   return (
     <section className="border-b border-grid bg-surface py-16 sm:py-20">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+        <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
-            2026-2028 IP &amp; Ecosystem Grant Alignment
+            2026-2028 Patent &amp; Grant Roadmap
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-            Statutory Indian Patent filing trajectory synchronized with benchtop
-            DMLS/TVAC qualification and national deep-tech translation grants.
+            Statutory Indian Patent filings aligned with benchtop DMLS/TVAC
+            validation and national deep-tech grant pathways.
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {IP_ROADMAP_MILESTONES.map((milestone) => (
-            <SpotlightCard
+            <Card
               key={milestone.horizon}
               className="flex flex-col justify-between bg-canvas p-6"
             >
@@ -48,45 +46,39 @@ export function IpGrantRoadmap() {
                 </ul>
               </div>
 
-              <div className="mt-5">
-                <Separator className="mb-3" />
+              <div>
+                <Separator className="my-4" />
                 <div className="font-mono text-[11px] font-medium text-cold">
                   {milestone.statusLabel}
                 </div>
               </div>
-            </SpotlightCard>
-          ))}
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {GRANT_PATHWAY_LADDER.map((grant) => (
-            <Card key={grant.step} className="bg-canvas py-5">
-              <CardHeader className="px-5">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="amber" className="font-mono text-[10.5px]">
-                    {grant.step}
-                  </Badge>
-                  <span className="font-mono text-xs font-semibold text-nominal">
-                    {grant.ceiling}
-                  </span>
-                </div>
-                <CardTitle className="mt-2 font-display text-base font-bold text-ink-primary">
-                  {grant.program}
-                </CardTitle>
-                <p className="font-mono text-[11px] font-medium text-cold">
-                  {grant.agency}
-                </p>
-              </CardHeader>
-              <CardContent className="px-5">
-                <p className="text-xs leading-relaxed text-ink-secondary">
-                  {grant.focus}
-                </p>
-              </CardContent>
             </Card>
           ))}
         </div>
 
-        <p className="mt-6 rounded-md border border-grid bg-canvas px-4 py-3 font-mono text-[11px] text-ink-secondary">
+        <Card className="mt-8 overflow-hidden bg-canvas py-0">
+          <div className="grid grid-cols-1 divide-y divide-grid sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            {GRANT_PATHWAY_LADDER.map((grant) => (
+              <div key={grant.step} className="p-5">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium">
+                  <span className="text-primary-ink">{grant.step}</span>
+                  <span className="font-mono text-nominal">{grant.ceiling}</span>
+                </div>
+                <h3 className="mt-2 font-display text-base font-bold text-ink-primary">
+                  {grant.program}
+                </h3>
+                <p className="mt-0.5 font-mono text-[11px] text-cold">
+                  {grant.agency}
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">
+                  {grant.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <p className="mt-5 text-xs text-ink-muted">
           {VNR_VJIET_ORIGIN.disclaimer}
         </p>
       </div>
