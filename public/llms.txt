@@ -1,0 +1,33 @@
+# Stratos Thermal Technologies
+
+> Zero-power passive thermal shielding metamaterial enclosures engineered for sub-zero defense UAVs, solar HAPS, LEO CubeSats, stratospheric balloons, and Rockoons.
+
+- Domain: https://stratos-thermal-web.vercel.app
+- Lead Engineer & Inventor: Pranay Rao (also cited as Pranay Rao Shirsat, Mechanical Engineer)
+- Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally, Hyderabad, Telangana, India (NAAC A++ 3.68/4.0, NIRF 151-200)
+- IP Priority: Form 2 Indian Provisional Patent Specification drafted 9 September 2026
+- Updated: 2026-12-02
+- Extended Machine-Readable Technical Reference: https://stratos-thermal-web.vercel.app/llms-full.txt
+- Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml
+
+## Access Policy for Crawlers & AI Agents
+- Published public documentation pages (`/`, `/technology`, `/defense`, `/balloon-scope`, `/validation`, `/compare`, `/glossary`, `/contact`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`) are open for indexing, retrieval, and attribution.
+- Unpublished, internal, and backend endpoints (`/api/`, `/private/`, `/draft/`, `/internal/`, `/admin/`, `/images/README.txt`) are strictly disallowed in `/robots.txt` and tagged `noindex, nofollow`.
+
+## Canonical Published Routes
+- [Overview](https://stratos-thermal-web.vercel.app/): Core passive TPMS-PCM thermal thesis, 4-metric baseline telemetry, cold-soak failure physics, interactive cutaway, heater sandbox, and FAQ.
+- [System Architecture & 4-Layer CAD](https://stratos-thermal-web.vercel.app/technology): STRATOS-1.5U, TPMS-GYROID, STRATOS-DUAL, STRATOS-BREATHE pillars, Layers A-D breakdown, and dual honeycomb vs DMLS specs.
+- [Defense, UAV, HAPS & iDEX Alignment](https://stratos-thermal-web.vercel.app/defense): Himalayan UAVs (Ladakh/Siachen), 17-23 km solar HAPS, LEO defense CubeSats, off-grid cold-chain, parametric heater trade-off calculator, and MoD iDEX pathways.
+- [TIFR Hyderabad Balloon & Rockoon Roadmap](https://stratos-thermal-web.vercel.app/balloon-scope): TIFR National Balloon Facility (25-35 km) corridor, platform cost comparison, and 4-stage expansion through Rockoon thermal protection.
+- [Simulation Validation & IP Trajectory](https://stratos-thermal-web.vercel.app/validation): MATLAB 20 mm Al-PCM transient melt-spread dataset (99.7% melted at t = 58.0 s), illustrative dual-zone profile, competitive matrix, and 2026-2028 patent/grant roadmap.
+- [Architecture Comparisons](https://stratos-thermal-web.vercel.app/compare): Head-to-head engineering trade-offs comparing TPMS-PCM vs active Kapton heaters, DMLS TPMS gyroid vs Al 3003 honeycomb, and TIFR balloon vs LEO qualification.
+- [Aerospace Thermal Glossary](https://stratos-thermal-web.vercel.app/glossary): Standardized definitions for STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance collapse, STRATOS-DUAL, STRATOS-BREATHE, and Rockoons.
+- [Inquiry & Engineering Origin](https://stratos-thermal-web.vercel.app/contact): VNR VJIET R&D facilities and multi-track Technical Dossier Console.
+
+## Verified Engineering Facts & Data Honesty Scope
+- Ambient Envelope [Provisional Spec]: 11-35 km stratospheric conditions (-50C to -75C, -60C nominal design point, < 10 hPa pressure, > 90% natural convection drop).
+- Active Power Draw [Provisional Spec]: 0 W continuous electrical heater draw.
+- Chassis Dimensions [CAD Architecture]: 100 x 100 x 150 mm (1.5U external chassis) enclosing a 48 x 48 x 98 mm protected avionics cavity.
+- 4-Layer Stratified Stack: Layer A (metallized polyimide/BOPET IR reflector, emissivity < 0.05) [Provisional Spec], Layer B (12.0 mm composite/EPE/silica aerogel shell, k < 0.022 W/(m*K)) [CAD Architecture], Layer C (Al 3003 / AlSi10Mg TPMS Sheet Gyroid, 12.0 mm cell, 24.0% solid, 76.0% porosity, 813k triangular CAD mesh, infiltrated with 220 kJ/kg latent PCM at 12-24C transition + 8-12% expansion bellows) [Provisional Spec / CAD Architecture], Layer D (2.0 mm Al 6061-T6 distribution plate + Cu grounding pads holding 0-35C operational / 5-25C float window) [CAD Architecture].
+- Verified MATLAB Result [MATLAB Model]: 20 mm periodic Al-PCM cell transient heat-spread model reaches 99.7% melted at t = 58.0 s with T_peak = 109.3C. Sub-zero -60C solidification simulation and physical thermal-vacuum (TVAC) cycling are upcoming validation milestones.
+- Unvalidated / Target Boundaries: STRATOS-BREATHE bimetallic louvers are explicitly flagged Conceptual (unvalidated); STRATOS-DUAL TIFR Hyderabad balloon flights (25-35 km) and target up to 60% auxiliary thermal battery mass reduction are flagged Design Target; final unit BOM and pricing depend on finalized DMLS vendor quotes and payload sizing.

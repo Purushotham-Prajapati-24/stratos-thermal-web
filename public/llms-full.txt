@@ -1,0 +1,92 @@
+# Stratos Thermal Technologies - Complete Technical Reference (llms-full.txt)
+
+- Canonical Origin: https://stratos-thermal-web.vercel.app
+- Architecture Comparisons: https://stratos-thermal-web.vercel.app/compare
+- Engineering Glossary: https://stratos-thermal-web.vercel.app/glossary
+- Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml
+- Lead Engineer & Sole Inventor: Pranay Rao (Pranay Rao Shirsat), Mechanical Engineer
+- Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally / Pragathi Nagar, Hyderabad, Telangana, India (est. 1995, 21-acre campus, NAAC A++ 3.68/4.0, NIRF Engineering 151-200)
+- IP Anchor: Form 2 Indian Provisional Patent Specification drafted 9 September 2026 ("Zero-Power Passive Thermal Regulation Apparatus and Enclosure for High-Altitude Stratospheric Payloads")
+- Publication Dates: Published 2026-09-09 | Last Updated 2026-12-02
+
+---
+
+## 1. Data Honesty & Verification Taxonomy
+Every quantitative parameter published by Stratos Thermal Technologies carries an explicit verification boundary:
+- `[PROVISIONAL SPEC]`: Disclosed in the September 2026 Form 2 Indian Provisional Specification (0 W active draw, -50C to -75C ambient, < 10 hPa, > 90% convection drop, Al 3003 honeycomb k > 150 W/m*K, 185-220 kJ/kg PCM, 12-24C transition).
+- `[CAD ARCHITECTURE]`: Exact 1.5U enclosure geometry (100 x 100 x 150 mm external, 48 x 48 x 98 mm inner bay, 12.0 mm composite/EPE/aerogel shell, 12.0 mm TPMS Sheet Gyroid cell, 24.0% solid Al / 76.0% open porosity, 813k triangular CAD mesh, 2.0 mm Al plate + Cu pads).
+- `[MATLAB HEAT-SPREAD MODEL]`: Observed in 4-panel transient conduction simulation across a 20 mm periodic Al-PCM cell (99.7% melted at t = 58.0 s, T_peak = 109.3C).
+- `[DESIGN TARGET]`: Goals awaiting chamber/flight testing (up to 60% auxiliary thermal battery mass reduction, STRATOS-DUAL 25-35 km TIFR Hyderabad flight, 35 km validation).
+- `[CONCEPTUAL - UNVALIDATED]`: Proposed future concepts not yet prototyped (STRATOS-BREATHE bimetallic louvers for 90-day solar HAPS re-freezing).
+- `[PARAMETRIC ENGINEERING MODEL]`: Deterministic first-order calculation (`Wh = Heater Watts x Duration Hours`) in the interactive Heater Trade-Off Sandbox.
+
+Explicit Disclosure Boundaries:
+- The 58.0 s MATLAB run models rapid baseplate heating and melting kinetics, NOT a 4-hour -60C cold-soak test. Sub-zero -60C solidification kinetics and physical TVAC cycling are next-phase milestones.
+- Commercial BOM and unit retail pricing are NOT published; they depend on finalized DMLS vendor quotes and payload sizing.
+
+---
+
+## 2. Sub-Zero Cold-Soak Physics & Failure Modes
+1. **Rarefied Cold Soak (11-35 km & LEO):** Ambient air drops to -50C through -75C (-60C nominal) below 10 hPa (< 1% sea-level pressure), reducing natural convection by > 90%. Unheated Li-ion battery packs experience severe cold impedance spikes and voltage collapse.
+2. **Active Heater Penalties:** Resistive Kapton/PTC heaters draw 10-60+ W continuously from flight batteries, add secondary thermal battery mass, and introduce single-point electrical relay/wiring failure risks.
+3. **Passive Baseline Limits:** Pure foam/aerogel blankets lack latent enthalpy storage and saturate after 2-6 hours. Raw organic paraffin PCM has low bulk conductivity (~0.2 W/m*K), causing its perimeter to freeze into an insulating solid crust that traps remaining heat away from electronics.
+
+---
+
+## 3. Four System Pillars & 4-Layer Containment Stack
+### System Pillars
+- **STRATOS-1.5U [CAD Architecture]:** 100 x 100 x 150 mm outer modular housing protecting a 48 x 48 x 98 mm cavity for 2S2P Li-ion packs, OBC stacks, TT&C RF boards, and Nadir optics.
+- **TPMS-GYROID [Provisional Spec / CAD Architecture]:** Transitions from Al 3003 honeycomb (k > 150 W/m*K) to DMLS AlSi10Mg TPMS Sheet Gyroid (12.0 mm cell, 24.0% solid, 76.0% open porosity, 813k mesh) infiltrated with 185-220 kJ/kg alkane/ester PCM (12-24C transition, ~18C plateau) + 8-12% expansion bellows inside hermetic welded aluminum canisters. Eliminates 120-degree honeycomb corner stagnation.
+- **STRATOS-DUAL [Design Target]:** Dual-zone stratospheric validation rig comparing the shielded 1.5U chamber against an external control boom carrying uninsulated raw PCM, logged via Arduino multi-channel thermocouples, SPOT Trace GPS, and HD / IZI ONE 5K camera.
+- **STRATOS-BREATHE [Conceptual - Unvalidated]:** Passive bimetallic louvers curling open under daytime solar/electronics load to re-freeze PCM against -60C ambient air and closing at dusk without motors or sensor loops.
+
+### Stratified 4-Layer Architecture (Layers A-D)
+- **Layer A (Outer Radiant & IR Reflector) [Provisional Spec]:** Metallized polyimide/BOPET skin (emissivity < 0.05 vs 4 K black sky) suppressing radiative cooling and solar load spikes.
+- **Layer B (Composite & Aerogel Shell) [CAD Architecture]:** 12.0 mm impact/insulation shell (0.8 mm composite skin, 8.2 mm EPE foam, 3.0 mm silica aerogel/PIR at k < 0.022 W/(m*K)).
+- **Layer C (TPMS Lattice & Latent PCM) [Provisional Spec]:** Conductive metallic matrix (k > 150 W/m*K) + 220 kJ/kg latent PCM + expansion bellows eliminating raw PCM crust insulation.
+- **Layer D (Inner Conduction Busbars) [CAD Architecture]:** 2.0 mm Al 6061-T6 distribution plate + oxygen-free Cu grounding pads + non-silicone TIM maintaining 0-35C operational / 5-25C float window inside the 48 x 48 x 98 mm bay.
+
+---
+
+## 4. Defense, HAPS & Procurement Verticals
+- **Himalayan & Siachen Tactical UAVs [Provisional Spec]:** Addresses cold-weather rules where impedance drops trigger 35% low-battery warnings and mandatory 40% return-to-base aborts.
+- **High-Altitude Pseudo-Satellites (17-23 km Solar HAPS) [Design Target]:** Aligned with CSIR-NAL class HAPS platforms (up to 37.05 m span, 165 kg MTOW, 90-day target endurance) to cut overnight heater battery penalties.
+- **Defense LEO CubeSats [CAD Architecture]:** Drop-in 1.5U passive buffering through 35-minute orbital eclipses with zero electrical heater failure modes.
+- **Forward Medical & Biopharma Cold-Chain [Design Target]:** Sealed isothermal carriers holding phase-change stability across altitude pressure swings.
+- **MoD iDEX & DRDO Alignment:** iDEX DISC / SPARK via T-Hub Hyderabad (up to Rs 1.5 Cr), iDEX Prime (up to Rs 10 Cr), ADITI Scheme (up to Rs 25 Cr), and Seva First / DRDO sub-zero field trials.
+
+---
+
+## 5. TIFR Hyderabad Balloon Corridor & Rockoon Roadmap
+- **TIFR NBF Hyderabad:** Established 1961 on the geomagnetic equator; flies up to 740,000 m3 balloons (~1,000 kg payload / 2,500 kg gross lift) to 40-51.83 km with ~100% Vikarabad/Telangana parachute recovery. Regional peers include Dhruva Space, Halo Space, Serendipity Space, and Red Balloon Aerospace.
+- **Platform Cost & Access Benchmark:**
+  - HALE Drones: 12-18 km, 24-48 hrs, 20-60 kg, $250k-$500k/mission, runway landing.
+  - Stratos Balloon Rig: 20-35 km (-60C, < 1% atm), hours to weeks, 100-350 kg class, < $35k industry benchmark, 100% parachute recovery.
+  - LEO Satellites: 400-800 km, 5-10 min/pass, $3M-$15M, destructive re-entry.
+- **4-Stage Expansion:** Stage 1 TIFR Hyderabad STRATOS-DUAL (25-35 km) -> Stage 2 Ultra-Light Payload Hosting (20-35 km) -> Stage 3 Rockoon Balloon-to-Orbit Upper-Stage Protection (21-35 km ignition, > 99.9% atmosphere bypassed, 1/10th max-Q AIAA benchmark, up to 70% propellant savings target, N2O oxidizer manifold at 0.7 MPa saturation) -> Stage 4 Aerostats & Biopharma Carriers.
+
+---
+
+## 6. MATLAB Transient Lattice Simulation Dataset & IP Timeline
+### Verified MATLAB 20 mm Al-PCM Periodic Cell Run [MATLAB Model]
+- t = 0.0 s: 0.0% melted | Peak 24.0C | Mid-plane 18.0C
+- t = 10.0 s: 18.6% melted | Peak 65.4C | Mid-plane 23.1C
+- t = 20.0 s: 46.8% melted | Peak 84.5C | Mid-plane 34.7C
+- t = 30.0 s: 72.9% melted | Peak 95.6C | Mid-plane 48.6C
+- t = 40.0 s: 89.3% melted | Peak 102.7C | Mid-plane 63.8C
+- t = 50.0 s: 97.4% melted | Peak 107.2C | Mid-plane 77.6C
+- t = 58.0 s: 99.7% melted | Peak 109.3C | Mid-plane 87.2C
+
+### 2026-2028 IP & Grant Pathway
+- **Sept 2026 [Provisional Spec]:** Form 2 Provisional Specification drafted in Hyderabad (12-month priority anchor).
+- **2027 Window [Design Target]:** DMLS TPMS & -60C TVAC chamber testing, 35 km STRATOS-DUAL balloon flight, DPIIT incorporation, Complete Specification, Form 9 (Early Publication), and Form 18A (Expedited Examination).
+- **2028 Target [Design Target]:** Targeted Indian Patent Grant + 1.5U orbital CubeSat thermal demonstration.
+- **Funding Ladder:** VJ-Hub & MSME VJTBI (VNR VJIET) -> DST NIDHI-PRAYAS (iTIC IIT-H) -> IN-SPACe Seed Fund (up to Rs 1 Cr) & TAF (Rs 500 Cr corpus) -> iDEX SPARK (up to Rs 1.5 Cr) / iDEX Prime (Rs 10 Cr).
+
+---
+
+## 7. Frequently Asked Engineering Questions
+- **How does Stratos Thermal protect avionics without electric heaters?** By pairing a low-emissivity radiant barrier, 12.0 mm aerogel composite shell, and an Aluminum 3003 / AlSi10Mg gyroid lattice infiltrated with 220 kJ/kg latent PCM to maintain 0-35C inside the bay at 0 W active draw.
+- **Why do raw PCMs fail alone at -50C to -75C?** Unassisted paraffin PCM (~0.2 W/m*K) freezes rapidly on its exterior boundary into an insulating crust that isolates stored latent heat from central electronics.
+- **Why upgrade from aluminum honeycomb to TPMS Sheet Gyroid?** Continuous 3D minimal surfaces eliminate stagnant fluid pockets inside 120-degree hex corners while maintaining k > 150 W/m*K aluminum thermal paths.
+- **Contact & Dossier Requests:** Submit inquiries across Defense/UAV/HAPS, CubeSat/NewSpace, Balloon Flight Rideshare, or Incubator/Grant/Investor tracks at https://stratos-thermal-web.vercel.app/contact#dossier-console.
