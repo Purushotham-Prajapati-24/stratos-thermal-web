@@ -1,26 +1,29 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { AltitudeEnvelopeScrub } from "@/components/interactive/AltitudeEnvelopeScrub";
-import { CutawayExplorer } from "@/components/interactive/CutawayExplorer";
-import { HeaterTradeoffSandbox } from "@/components/interactive/HeaterTradeoffSandbox";
-import { MotionReveal } from "@/components/layout/MotionReveal";
-import { EcosystemTrustStrip } from "@/components/sections/EcosystemTrustStrip";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ActionButton } from "@/components/ui/ActionButton";
-import { buildRouteMetadata } from "@/lib/seo";
+import { AltitudeEnvelopeScrub } from "../components/interactive/AltitudeEnvelopeScrub";
+import { CutawayExplorer } from "../components/interactive/CutawayExplorer";
+import { HeaterTradeoffSandbox } from "../components/interactive/HeaterTradeoffSandbox";
+import { MotionReveal } from "../components/layout/MotionReveal";
+import { AeoAnswerBrief } from "../components/sections/AeoAnswerBrief";
+import { EcosystemTrustStrip } from "../components/sections/EcosystemTrustStrip";
+import { HeroSection } from "../components/sections/HeroSection";
+import { TechnicalFaqSection } from "../components/sections/TechnicalFaqSection";
+import { RelatedSpecsNav } from "../components/seo/RelatedSpecsNav";
+import { ActionButton } from "../components/ui/ActionButton";
+import { ROUTE_AEO_SPECS } from "../data/aeo";
+import { HOME_FAQS } from "../data/faq";
+import { buildRouteMetadata } from "../lib/seo";
 
-export const metadata = buildRouteMetadata({
-  title: "Zero-Power Defense & Near-Space Thermal Shielding",
-  description:
-    "Autonomous zero-power thermal shielding enclosures combining Aluminum 3003 / AlSi10Mg TPMS lattices and latent PCM cores for tactical UAVs, HAPS, CubeSats, and Rockoons.",
-  path: "/",
-});
+export const metadata = buildRouteMetadata("/");
 
 export default function HomePage() {
+  const spec = ROUTE_AEO_SPECS["/"];
+
   return (
     <>
       <HeroSection />
       <EcosystemTrustStrip />
+      <AeoAnswerBrief spec={spec} surface="canvas" />
       <AltitudeEnvelopeScrub />
 
       <section className="border-b border-grid bg-canvas py-16 sm:py-20">
@@ -112,6 +115,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <RelatedSpecsNav links={spec.relatedRoutes} surface="surface" />
+      <TechnicalFaqSection routePath="/" faqs={HOME_FAQS} surface="canvas" />
     </>
   );
 }

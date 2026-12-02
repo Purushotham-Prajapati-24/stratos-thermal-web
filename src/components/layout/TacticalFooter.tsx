@@ -8,6 +8,8 @@ const FOOTER_ROUTES = [
   { href: "/defense", label: "Defense & HAPS" },
   { href: "/balloon-scope", label: "Balloon & Rockoon" },
   { href: "/validation", label: "Validation & IP" },
+  { href: "/compare", label: "Architecture Comparisons" },
+  { href: "/glossary", label: "Engineering Glossary" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -73,7 +75,30 @@ export function TacticalFooter() {
 
         <div className="flex flex-col justify-between gap-2 text-xs text-ink-muted sm:flex-row sm:items-center">
           <p>&copy; 2026 Stratos Thermal Technologies &middot; VNR VJIET, Hyderabad</p>
-          <p>Pranay Rao &middot; Mechanical Engineer &middot; Provisional Patent Sept 2026</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Pranay Rao &middot; Mechanical Engineer &middot; Provisional Patent Sept 2026</span>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="/llms.txt"
+              className="text-ink-secondary underline-offset-4 hover:text-primary-ink hover:underline"
+            >
+              llms.txt
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="/feed.xml"
+              className="text-ink-secondary underline-offset-4 hover:text-primary-ink hover:underline"
+            >
+              feed.xml
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="/sitemap.xml"
+              className="text-ink-secondary underline-offset-4 hover:text-primary-ink hover:underline"
+            >
+              sitemap.xml
+            </a>
+          </div>
         </div>
       </div>
     </footer>

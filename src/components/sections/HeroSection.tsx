@@ -1,14 +1,19 @@
+import type { ReactNode } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TelemetryMetric } from "@/components/ui/TelemetryMetric";
 import { HERO_METRICS } from "@/data/metrics";
 
+interface HeroSectionProps {
+  heading?: ReactNode;
+}
+
 /**
  * Clean 7/5 hero pairing direct typography, legible founder attribution,
  * and verified 1.5U baseline telemetry.
  */
-export function HeroSection() {
+export function HeroSection({ heading }: HeroSectionProps) {
   return (
     <section
       id="overview"
@@ -26,14 +31,16 @@ export function HeroSection() {
               Zero-Power Passive Thermal Metamaterials &middot; VNR VJIET Hyderabad
             </p>
 
-            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink-primary leading-[1.03] sm:text-5xl lg:text-[54px]">
-              Zero-Power Thermal Shielding From Within
-            </h1>
+            {heading ?? (
+              <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink-primary leading-[1.03] sm:text-5xl lg:text-[54px]">
+                Zero-Power TPMS &amp; PCM Thermal Shielding
+              </h1>
+            )}
 
             <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Aluminum 3003 TPMS lattices paired with latent Phase Change
-              Material protect batteries and avionics at -50C to -75C without
-              electric patch heaters.
+              Stratos Thermal enclosures pair Aluminum 3003 TPMS lattices with
+              220 kJ/kg Phase Change Material to protect UAV, HAPS, and CubeSat
+              avionics at -50C to -75C without electric heaters.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">

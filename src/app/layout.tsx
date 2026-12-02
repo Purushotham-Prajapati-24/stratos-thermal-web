@@ -6,8 +6,14 @@ import { MotionConfig } from "motion/react";
 import { TacticalFooter } from "@/components/layout/TacticalFooter";
 import { TacticalHeader } from "@/components/layout/TacticalHeader";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { buildOrganizationJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  AUTHOR_NAME,
+  buildOrganizationJsonLd,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -31,14 +37,41 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Zero-Power Defense & Near-Space Thermal Shielding`,
-    template: `%s | ${SITE_NAME}`,
+    default: `${SITE_NAME} | Zero-Power TPMS & PCM Thermal Shielding`,
+    template: "%s | Stratos Thermal",
   },
   description:
-    "Zero-power passive thermal shielding enclosures combining stratified aerogel/IR barriers, Aluminum 3003 / AlSi10Mg TPMS lattices, and latent PCM cores. Incubated at VNR VJIET, Hyderabad.",
+    "Zero-power passive thermal shielding enclosures combining stratified aerogel/IR barriers, Aluminum 3003 / AlSi10Mg TPMS lattices, and latent PCM cores. Incubated at VNR VJIET.",
+  authors: [{ name: `${AUTHOR_NAME}, Mechanical Engineer`, url: `${SITE_URL}/contact` }],
+  creator: AUTHOR_NAME,
+  publisher: SITE_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -61,9 +94,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
-        </script>
+        <JsonLd data={jsonLd} />
         <ThemeProvider>
           <MotionConfig reducedMotion="user">
             <TooltipProvider>
