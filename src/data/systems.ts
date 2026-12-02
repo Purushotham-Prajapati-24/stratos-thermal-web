@@ -9,13 +9,13 @@ export const SYSTEM_PILLARS: readonly SystemPillar[] = [
   {
     id: "STRATOS-1.5U",
     title: "Modular Payload Chassis",
-    subtitle: "100 x 100 x 150 mm Outer Envelope",
+    subtitle: "100 x 100 x 150 mm · 1.5U Form Factor",
     summary:
-      "Drop-in 1.5U CubeSat and tactical UAV avionics housing featuring a 48 x 48 x 98 mm protected inner bay (3/4 cutaway, 6/8 mm structural steps).",
+      "Drop-in 1.5U avionics and CubeSat housing protecting a 48 x 48 x 98 mm payload bay behind a depressurization-tolerant composite shell.",
     specs: [
-      "Outer Envelope: 100 x 100 x 150 mm (1.5U)",
-      "Inner Bay: 48 x 48 x 98 mm protected volume",
-      "Integrates 2S2P Li-ion pack, OBC stack, TT&C RF board & Nadir optics",
+      "100 x 100 x 150 mm external envelope (3/4 cutaway, 6/8 mm steps)",
+      "48 x 48 x 98 mm protected avionics cavity",
+      "Fits 2S2P Li-ion packs, OBC stacks, TT&C RF boards & Nadir optics",
       "Depressurization-tolerant composite impact shell",
     ],
     verification: "CAD_ARCHITECTURE",
@@ -25,41 +25,41 @@ export const SYSTEM_PILLARS: readonly SystemPillar[] = [
     title: "Conductive Metamaterial Core",
     subtitle: "Al 3003 Honeycomb & DMLS TPMS Gyroid",
     summary:
-      "Evolves from Aluminum 3003 honeycomb (k > 150 W/m·K) and metal foam/expanded graphite (> 3.5 W/m·K) to DMLS AlSi10Mg TPMS Sheet Gyroid impregnated with organic PCM.",
+      "Progresses from Aluminum 3003 honeycomb (k > 150 W/m·K) and compressed graphite (> 3.5 W/m·K) to DMLS AlSi10Mg TPMS Gyroid infiltrated with latent PCM.",
     specs: [
-      "TPMS Cell: 12.0 mm unit, 24.0% solid Al, 76.0% open porosity",
-      "Mesh Resolution: 813k triangular mesh (k > 150 W/m·K)",
-      "Latent Core: Alkane/ester PCM, 12-24C (~18C), 185-220 kJ/kg",
-      "Hermetic welded Al canisters + bellows for 8-12% expansion",
+      "12.0 mm TPMS cell · 24.0% solid Al · 76.0% open porosity",
+      "813k triangular CAD mesh (k > 150 W/m·K)",
+      "Alkane/ester PCM (12-24C, ~18C plateau, 185-220 kJ/kg)",
+      "Hermetic welded Al canisters + 8-12% expansion bellows",
     ],
     verification: "PROVISIONAL_SPEC",
     secondaryVerification: "CAD_ARCHITECTURE",
   },
   {
     id: "STRATOS-DUAL",
-    title: "Stratospheric Boom Validation Rig",
-    subtitle: "Dual-Zone Empirical Flight Delta",
+    title: "Stratospheric Validation Rig",
+    subtitle: "Dual-Zone Ascent Comparison",
     summary:
-      "Pairs the stabilized Stratos enclosure against an external boom carrying an identical uninsulated raw PCM block to record live ΔT during ascent and float.",
+      "Pairs the insulated 1.5U chamber against an external boom holding an uninsulated raw PCM control block to measure empirical flight ΔT.",
     specs: [
-      "Arduino multi-channel thermocouple data logger",
-      "SPOT Trace satellite GPS tracking",
-      "HD / IZI ONE 5K onboard flight documentation camera",
-      "Measures flash-freeze control curve vs regulated core",
+      "Arduino multi-channel thermocouple logger",
+      "SPOT Trace satellite GPS telemetry",
+      "HD / IZI ONE 5K onboard documentation camera",
+      "Compares flash-frozen PCM vs regulated core",
     ],
     verification: "DESIGN_TARGET",
   },
   {
     id: "STRATOS-BREATHE",
-    title: "Multi-Day Dynamic Louvers",
-    subtitle: "Passive Bimetallic Thermal Venting",
+    title: "Multi-Day Bimetallic Louvers",
+    subtitle: "Conceptual Passive Thermal Venting",
     summary:
-      "Conceptual electric-free bimetallic louvers designed to curl open under daytime electronics and solar load, venting heat to -60C air to re-freeze PCM before closing at dusk.",
+      "Concept-stage bimetallic vents that curl open under daytime electronics heat to re-freeze PCM against -60C ambient air and close at dusk.",
     specs: [
-      "Addresses multi-day enthalpy saturation beyond 2-6 hour cold soak",
-      "Zero motors, zero solenoids, zero active sensor loops",
-      "Targets 90-day solar HAPS thermal reset cycle",
-      "Not yet bench-prototyped; flagged strictly as conceptual",
+      "Addresses multi-day enthalpy saturation (> 2-6 hours)",
+      "Zero motors, solenoids, or active sensor loops",
+      "Targets 90-day solar HAPS thermal reset cycling",
+      "Conceptual architecture only (not yet bench-prototyped)",
     ],
     verification: "CONCEPTUAL_UNVALIDATED",
   },
@@ -68,49 +68,42 @@ export const SYSTEM_PILLARS: readonly SystemPillar[] = [
 export const THERMAL_LAYERS: readonly ThermalLayer[] = [
   {
     id: "A",
-    code: "LAYER A / 01",
+    code: "Layer A",
     name: "Outer Radiant & IR Reflector",
-    provisionalSpec:
-      "Metallized polyimide / BOPET infrared reflector (emissivity < 0.05 vs 4 K black-sky sink)",
-    cadSpec: "External radiant foil skin bonded over composite shell",
-    role: "Blocks radiative cooling to 4 K deep sky and limits solar absorption spikes.",
-    telemetryHighlight: "ε < 0.05 vs 4 K Sink",
+    provisionalSpec: "Metallized polyimide/BOPET reflector (emissivity < 0.05 vs 4 K sky)",
+    cadSpec: "External radiant foil skin bonded over composite housing",
+    role: "Suppresses radiative cooling to 4 K deep sky and solar load spikes.",
+    telemetryHighlight: "ε < 0.05",
     verification: "PROVISIONAL_SPEC",
   },
   {
     id: "B",
-    code: "LAYER B / 02",
-    name: "Stratified Composite & Aerogel Shell",
-    provisionalSpec:
-      "Silica aerogel / PIR foam (k < 0.022 W/(m·K)) or EPE foam + composite impact shell",
-    cadSpec:
-      "12.0 mm outer shell: 0.8 mm composite skin + 8.2 mm EPE foam + 3.0 mm aerogel blanket",
-    role: "Depressurization-tolerant barrier suppressing conductive loss and absorbing parachute shock.",
-    telemetryHighlight: "12.0 mm | k < 0.022 W/(m·K)",
+    code: "Layer B",
+    name: "Composite & Aerogel Shell",
+    provisionalSpec: "Silica aerogel/PIR foam (k < 0.022 W/(m·K)) + composite skin",
+    cadSpec: "12.0 mm shell: 0.8 mm composite, 8.2 mm EPE foam, 3.0 mm aerogel",
+    role: "Limits conductive heat leak at < 10 hPa and cushions recovery impact.",
+    telemetryHighlight: "k < 0.022 W/(m·K)",
     verification: "CAD_ARCHITECTURE",
   },
   {
     id: "C",
-    code: "LAYER C / 03",
-    name: "TPMS Gyroid Lattice & Latent PCM Core",
-    provisionalSpec:
-      "Al 3003 honeycomb (k > 150 W/m·K) + alkane/ester PCM (12-24C, >= 185 to 220 kJ/kg) + expansion bellows (8-12%)",
-    cadSpec:
-      "Al 3003 / AlSi10Mg TPMS Sheet Gyroid (12.0 mm cell, 24.0% solid, 76.0% open porosity, 220 kJ/kg PCM)",
-    role: "Eliminates 120-deg hex corner stagnation and bypasses raw PCM ~0.2 W/m·K insulation bottleneck.",
-    telemetryHighlight: "220 kJ/kg | 76.0% Porosity",
+    code: "Layer C",
+    name: "TPMS Lattice & Latent PCM",
+    provisionalSpec: "Al 3003 honeycomb (k > 150 W/m·K) + 185-220 kJ/kg PCM + bellows",
+    cadSpec: "Al 3003 / AlSi10Mg TPMS Gyroid (12.0 mm cell, 76.0% porosity, 220 kJ/kg)",
+    role: "Eliminates raw PCM insulation crust (~0.2 W/m·K) via 3D metallic conduction.",
+    telemetryHighlight: "220 kJ/kg · 76% open",
     verification: "PROVISIONAL_SPEC",
   },
   {
     id: "D",
-    code: "LAYER D / 04",
-    name: "Inner Conduction Skeleton & Busbars",
-    provisionalSpec:
-      "Al 6061-T6 or oxygen-free Cu brackets + non-silicone TIM holding core 0-35C (5-25C float)",
-    cadSpec:
-      "2.0 mm inner Al distribution plate with Cu thermal grounding pads inside 48 x 48 x 98 mm bay",
-    role: "Routes exothermic latent enthalpy directly into 2S2P Li-ion cells, OBC, and optics.",
-    telemetryHighlight: "0-35C Core (5-25C Float)",
+    code: "Layer D",
+    name: "Inner Conduction Busbars",
+    provisionalSpec: "Al 6061-T6 / oxygen-free Cu brackets + non-silicone TIM",
+    cadSpec: "2.0 mm Al distribution plate + Cu pads inside 48 x 48 x 98 mm bay",
+    role: "Routes stored latent heat directly to Li-ion packs, OBC, and optics (0-35C).",
+    telemetryHighlight: "0-35C Core",
     verification: "CAD_ARCHITECTURE",
   },
 ] as const;
@@ -121,28 +114,28 @@ export const CUTAWAY_MODES: readonly CutawayMode[] = [
     label: "Mode 1: Ascent Charging",
     thermalWindow: "+15C to +30C Endothermic Melt",
     description:
-      "Pre-launch ground heat and ascent electronics dissipation flow outward through the 2.0 mm Al/Cu skeleton into the TPMS Gyroid lattice, melting the 18C-transition PCM below 35C without overheating avionics.",
-    activePowerDraw: "0 W Active Heater",
+      "Electronics heat spreads through the 2.0 mm Al/Cu skeleton into the TPMS lattice, melting 18C PCM below 35C.",
+    activePowerDraw: "0 W",
     verification: "PROVISIONAL_SPEC",
     heatDirection: "inward-charge",
   },
   {
     id: "cold-soak",
     label: "Mode 2: Stratospheric Cold-Soak",
-    thermalWindow: "-60C Ambient | 0 W Exothermic Release",
+    thermalWindow: "-60C Ambient · Exothermic Release",
     description:
-      "At 20-35 km (-60C, < 10 hPa), Layer A (< 0.05 emissivity) and Layer B (12.0 mm aerogel/EPE shell) throttle outward heat leak while the TPMS lattice conducts 220 kJ/kg crystallization enthalpy inward to maintain a 5-25C float window.",
-    activePowerDraw: "0 W Active Heater",
+      "At 20-35 km (< 10 hPa), outer Layers A/B limit heat leak while TPMS releases 220 kJ/kg crystallization enthalpy to hold 5-25C.",
+    activePowerDraw: "0 W",
     verification: "PROVISIONAL_SPEC",
     heatDirection: "inward-release",
   },
   {
     id: "breathe",
     label: "Mode 3: Multi-Day Breathe",
-    thermalWindow: "Bimetallic Louvers (Day Vent / Night Seal)",
+    thermalWindow: "Conceptual Bimetallic Venting",
     description:
-      "Conceptual electric-free bimetallic louvers curl open under excess daytime electronics and solar load to dump heat to -60C ambient air and re-freeze melted PCM, snapping shut at nightfall to prevent single-cycle saturation.",
-    activePowerDraw: "0 W Passive Mechanical",
+      "Concept-stage passive louvers curl open during daytime solar/compute spikes to re-freeze PCM against -60C air, closing at dusk.",
+    activePowerDraw: "0 W Passive",
     verification: "CONCEPTUAL_UNVALIDATED",
     heatDirection: "radial-vent",
   },
@@ -150,81 +143,59 @@ export const CUTAWAY_MODES: readonly CutawayMode[] = [
 
 export const DUAL_SPEC_COMPARISON: readonly DualSpecRow[] = [
   {
-    subsystem: "Form Factor & Envelope",
-    provisionalHoneycomb:
-      "Concentric aerospace payload housing (4-hour nominal flight profile)",
-    additiveTpmsCad:
-      "100 x 100 x 150 mm (1.5U) outer envelope; 48 x 48 x 98 mm inner bay (3/4 cutaway, 6/8 mm steps)",
-    engineeringRole:
-      "Drop-in modular enclosure housing 2S2P Li-ion pack, OBC stack, TT&C RF board with ADCs, and Nadir optics.",
+    subsystem: "Chassis Envelope",
+    provisionalHoneycomb: "Concentric housing rated for 4-hour nominal cold-soak profile",
+    additiveTpmsCad: "100 x 100 x 150 mm (1.5U); 48 x 48 x 98 mm inner bay",
+    engineeringRole: "Protects 2S2P Li-ion pack, OBC stack, RF board, and optics.",
     verification: "CAD_ARCHITECTURE",
   },
   {
-    subsystem: "Environmental Envelope",
-    provisionalHoneycomb:
-      "11-20 km up to 35 km; -50C to -75C (-60C design point); < 10 hPa (< 1% sea level); > 90% convection drop",
-    additiveTpmsCad: "Ambient Cold-Soak Boundary: -60C",
-    engineeringRole:
-      "Eliminates active resistive heating failure points where lithium batteries suffer impedance spikes.",
+    subsystem: "Ambient Boundary",
+    provisionalHoneycomb: "11-35 km; -50C to -75C (-60C design point); < 10 hPa pressure",
+    additiveTpmsCad: "-60C ambient cold-soak target",
+    engineeringRole: "Prevents Li-ion cold impedance spikes with zero active heaters.",
     verification: "PROVISIONAL_SPEC",
   },
   {
-    subsystem: "Layer 1: Outer Radiant & Insulation",
-    provisionalHoneycomb:
-      "Metallized polyimide/BOPET IR reflector (emissivity < 0.05 vs 4 K sink) + silica aerogel/PIR (< 0.022 W/(m·K))",
-    additiveTpmsCad:
-      "12.0 mm outer shell: 0.8 mm composite skin, 8.2 mm EPE foam, 3.0 mm aerogel blanket",
-    engineeringRole:
-      "Depressurization-tolerant barrier minimizing radiative and conductive heat loss while absorbing landing shock.",
+    subsystem: "Layer 1: Outer Shell",
+    provisionalHoneycomb: "Polyimide/BOPET reflector (ε < 0.05) + aerogel/PIR (< 0.022 W/(m·K))",
+    additiveTpmsCad: "12.0 mm composite/EPE/aerogel stack",
+    engineeringRole: "Suppresses radiative loss to 4 K sky and parachute impact shock.",
     verification: "CAD_ARCHITECTURE",
   },
   {
-    subsystem: "Layer 2: Conductive Metallic Matrix",
-    provisionalHoneycomb:
-      "Aluminum 3003 Honeycomb (k > 150 W/m·K), or open-cell Al foam / compressed expanded graphite (> 3.5 W/m·K)",
-    additiveTpmsCad:
-      "Al 3003 / AlSi10Mg TPMS Sheet Gyroid (12.0 mm cell, 24.0% solid Al, 76.0% open porosity, 813k triangular mesh)",
-    engineeringRole:
-      "Bypasses raw PCM insulation (k ≈ 0.2 W/m·K); TPMS eliminates 120-deg hex corner stagnation and boosts 3D conduction.",
+    subsystem: "Layer 2: Conductive Matrix",
+    provisionalHoneycomb: "Al 3003 honeycomb (k > 150 W/m·K) or open Al foam / graphite",
+    additiveTpmsCad: "DMLS AlSi10Mg TPMS Gyroid (12.0 mm, 24% solid, 76% porous)",
+    engineeringRole: "Bypasses ~0.2 W/m·K raw PCM insulation without 120-deg stagnation.",
     verification: "PROVISIONAL_SPEC",
   },
   {
-    subsystem: "Layer 3: Latent Heat Core (PCM)",
-    provisionalHoneycomb:
-      "Linear alkane hydrocarbon or bio-based ester PCM; 12-24C (~18C); >= 185 to 200-220 kJ/kg; welded Al canister + bellows (8-12%)",
-    additiveTpmsCad:
-      "Macro-infiltrated paraffin PCM (220 kJ/kg) inside 76.0% open gyroid pores",
-    engineeringRole:
-      "Absorbs pre-launch/ascent waste heat below 35C and releases exothermic latent heat over stratospheric float.",
+    subsystem: "Layer 3: Latent PCM Core",
+    provisionalHoneycomb: "Alkane/ester PCM (12-24C, 185-220 kJ/kg) + 8-12% expansion bellows",
+    additiveTpmsCad: "220 kJ/kg paraffin PCM infiltrated through TPMS pores",
+    engineeringRole: "Buffers ascent heat below 35C and releases latent warmth at float.",
     verification: "PROVISIONAL_SPEC",
   },
   {
-    subsystem: "Layer 4: Inner Conduction Skeleton",
-    provisionalHoneycomb:
-      "Al 6061-T6 or oxygen-free Cu brackets + non-silicone TIM maintaining core 0-35C (5-25C float)",
-    additiveTpmsCad:
-      "2.0 mm inner Al distribution plate with Cu thermal grounding pads",
-    engineeringRole:
-      "Routes latent heat inward directly to avionics and battery busbars.",
+    subsystem: "Layer 4: Inner Skeleton",
+    provisionalHoneycomb: "Al 6061-T6 / Cu brackets + non-silicone TIM (0-35C core)",
+    additiveTpmsCad: "2.0 mm Al distribution plate + Cu grounding pads",
+    engineeringRole: "Transfers crystallization warmth evenly to battery and processor buses.",
     verification: "CAD_ARCHITECTURE",
   },
   {
-    subsystem: "Multi-Day Saturation Concept",
-    provisionalHoneycomb:
-      "Conceptual limitation noted for > 2-6 hour cold soak vs enthalpy depletion",
-    additiveTpmsCad:
-      "Passive Bimetallic Louvers (STRATOS-BREATHE concept)",
-    engineeringRole:
-      "Conceptual mechanism: electric-free louvers vent daytime excess heat to -60C air to re-freeze PCM, closing at nightfall.",
+    subsystem: "Multi-Day Cycling Concept",
+    provisionalHoneycomb: "Single-cycle enthalpy saturation above 2-6 hour cold soak",
+    additiveTpmsCad: "STRATOS-BREATHE bimetallic louvers",
+    engineeringRole: "Conceptual passive re-freezing vent cycle for 90-day solar HAPS.",
     verification: "CONCEPTUAL_UNVALIDATED",
   },
   {
-    subsystem: "Dual-Zone Validation Rig",
-    provisionalHoneycomb:
-      "Insulated chamber vs external boom uninsulated raw PCM block + Arduino logger + SPOT Trace + HD camera",
-    additiveTpmsCad: "Integrated STRATOS-DUAL flight test platform",
-    engineeringRole:
-      "Measures flash-freeze curve of unprotected PCM vs stabilized core to establish empirical ΔT.",
+    subsystem: "Flight Validation Rig",
+    provisionalHoneycomb: "Protected core vs external boom raw PCM + Arduino/SPOT/HD logging",
+    additiveTpmsCad: "STRATOS-DUAL bimodal sounding testbed",
+    engineeringRole: "Captures flash-freeze control curve vs regulated payload core ΔT.",
     verification: "DESIGN_TARGET",
   },
 ] as const;
