@@ -1,27 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Cube, Flame, Snowflake, Wind } from "@phosphor-icons/react";
-import { Button } from "@/components/ui/button";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  ArrowsOutSimple,
+  Flame,
+  Snowflake,
+  Wind,
+} from "@phosphor-icons/react";
+import { StratosCutawayWorkbench } from "@/components/interactive/StratosCutawayWorkbench";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EngineeringAssetSlot } from "@/components/ui/EngineeringAssetSlot";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { VerificationPill } from "@/components/ui/VerificationPill";
 import { CUTAWAY_MODES, THERMAL_LAYERS } from "@/data/systems";
 import { cn } from "@/lib/cn";
-import type {
-  AssetSlotId,
-  CutawayModeId,
-  ThermalLayerId,
-} from "@/types/aerospace";
-
-const VIEW_TABS: readonly { readonly id: AssetSlotId; readonly label: string }[] = [
-  { id: "fig1_isometric", label: "3/4 Cutaway" },
-  { id: "fig2_front", label: "Front" },
-  { id: "fig3_top", label: "Top" },
-  { id: "fig4_side", label: "Side" },
-];
+import type { CutawayModeId, ThermalLayerId } from "@/types/aerospace";
 
 const MODE_ICON: Record<CutawayModeId, typeof Flame> = {
   ascent: Flame,
@@ -30,13 +25,13 @@ const MODE_ICON: Record<CutawayModeId, typeof Flame> = {
 };
 
 /**
- * Interactive 4-Layer Cutaway Workbench with shadcn Tabs and layer inspection.
+ * Interactive 4-Layer Cutaway Workbench pairing Stratos operating modes
+ * with the real-time Three.js CAD assembly and layer specification deck.
  */
 export function CutawayExplorer() {
   const shouldReduceMotion = useReducedMotion();
   const [activeMode, setActiveMode] = useState<CutawayModeId>("cold-soak");
   const [activeLayer, setActiveLayer] = useState<ThermalLayerId>("C");
-  const [activeView, setActiveView] = useState<AssetSlotId>("fig1_isometric");
 
   const currentMode =
     CUTAWAY_MODES.find((mode) => mode.id === activeMode) ?? CUTAWAY_MODES[0]!;
@@ -48,11 +43,20 @@ export function CutawayExplorer() {
     <Card className="gap-0 overflow-hidden py-0">
       <CardHeader className="flex flex-col justify-between gap-4 border-b border-grid bg-elevated p-5 lg:flex-row lg:items-center">
         <div>
-          <CardTitle className="font-display text-lg font-bold text-ink-primary sm:text-xl">
-            4-Layer Cutaway &amp; Operating State Explorer
-          </CardTitle>
+          <div className="flex flex-wrap items-center gap-3">
+            <CardTitle className="font-display text-lg font-bold text-ink-primary sm:text-xl">
+              4-Layer 3D Cutaway &amp; Operating State Explorer
+            </CardTitle>
+            <Link
+              href="/cutaway"
+              className="inline-flex items-center gap-1 rounded-sm border border-grid bg-canvas px-2.5 py-1 text-xs font-medium text-primary-ink transition-colors hover:border-primary"
+            >
+              <ArrowsOutSimple size={13} weight="bold" aria-hidden="true" />
+              <span>Dedicated 3D Workstation</span>
+            </Link>
+          </div>
           <p className="mt-1 text-xs text-ink-secondary">
-            Switch flight operating mode and inspect layers A through D.
+            Switch flight operating mode, inspect layers A through D, and orbit or toggle the live 3D enclosure CAD model.
           </p>
         </div>
 
@@ -82,63 +86,38 @@ export function CutawayExplorer() {
       </CardHeader>
 
       <div className="border-b border-grid bg-canvas px-5 py-3.5 sm:px-6">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentMode.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-            className="flex flex-col justify-between gap-2 md:flex-row md:items-center"
-          >
-            <p className="max-w-3xl text-sm text-ink-secondary">
-              <span className="font-mono font-semibold text-cold mr-2">
-                {currentMode.thermalWindow}
-              </span>
-              {currentMode.description}
-            </p>
-            <span className="shrink-0 font-mono text-xs font-semibold text-nominal">
+        <motion.div
+          key={currentMode.id}
+          initial={shouldReduceMotion ? false : { opacity: 0.4, y: 3 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.14 }}
+          className="flex flex-col justify-between gap-2 md:flex-row md:items-center"
+        >
+          <p className="max-w-3xl text-sm text-ink-secondary">
+            <span className="mr-2 font-mono font-semibold text-cold">
+              {currentMode.thermalWindow}
+            </span>
+            {currentMode.description}
+          </p>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span className="font-mono text-xs font-semibold text-nominal">
               Active Draw: {currentMode.activePowerDraw}
             </span>
-          </motion.div>
-        </AnimatePresence>
+            <VerificationPill level={currentMode.verification} />
+          </div>
+        </motion.div>
       </div>
 
-      <CardContent className="grid grid-cols-1 px-0 lg:grid-cols-12">
-        <div className="border-b border-grid p-5 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary">
-              <Cube size={15} weight="duotone" aria-hidden="true" />
-              CAD Projection
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {VIEW_TABS.map((view) => (
-                <Button
-                  key={view.id}
-                  type="button"
-                  size="xs"
-                  variant={activeView === view.id ? "secondary" : "ghost"}
-                  onClick={() => setActiveView(view.id)}
-                  className={cn(
-                    "text-xs",
-                    activeView === view.id && "border-cold text-ink-primary",
-                  )}
-                >
-                  {view.label}
-                </Button>
-              ))}
-            </div>
-          </div>
+      <CardContent className="px-0">
+        <StratosCutawayWorkbench
+          variant="embedded"
+          activeMode={activeMode}
+          focusedLayer={activeLayer}
+          onLayerFocus={setActiveLayer}
+        />
 
-          <EngineeringAssetSlot
-            assetId={activeView}
-            activeMode={activeMode}
-            activeLayer={activeLayer}
-          />
-        </div>
-
-        <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
-          <div className="grid grid-cols-1 gap-2">
+        <div className="border-t border-grid bg-surface p-5 sm:p-6">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {THERMAL_LAYERS.map((layer) => {
               const isSelected = layer.id === activeLayer;
               return (
@@ -147,7 +126,7 @@ export function CutawayExplorer() {
                   type="button"
                   onClick={() => setActiveLayer(layer.id)}
                   className={cn(
-                    "flex flex-col items-start gap-1 rounded-md border p-3 text-left transition-all cursor-pointer",
+                    "flex cursor-pointer flex-col items-start gap-1 rounded-md border p-3 text-left transition-all",
                     isSelected
                       ? "border-primary bg-elevated shadow-xs"
                       : "border-grid bg-canvas hover:border-strong",
@@ -169,12 +148,15 @@ export function CutawayExplorer() {
             })}
           </div>
 
-          <div className="mt-5 rounded-md border border-grid bg-canvas p-4">
-            <div className="font-mono text-xs font-semibold text-ink-primary">
-              {currentLayer.code} &middot; {currentLayer.name}
+          <div className="mt-4 rounded-md border border-grid bg-canvas p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="font-mono text-xs font-semibold text-ink-primary">
+                {currentLayer.code} &middot; {currentLayer.name}
+              </div>
+              <VerificationPill level={currentLayer.verification} />
             </div>
             <Separator className="my-2.5" />
-            <dl className="space-y-2.5 text-xs">
+            <dl className="grid grid-cols-1 gap-4 text-xs md:grid-cols-3">
               <div>
                 <dt className="text-[11px] font-medium text-ink-muted">
                   Provisional Spec

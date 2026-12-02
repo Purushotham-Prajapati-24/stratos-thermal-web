@@ -9,6 +9,7 @@ const INDEXNOW_KEY =
 const PUBLISHED_URLS = [
   `${SITE_URL}/`,
   `${SITE_URL}/technology`,
+  `${SITE_URL}/cutaway`,
   `${SITE_URL}/defense`,
   `${SITE_URL}/balloon-scope`,
   `${SITE_URL}/validation`,

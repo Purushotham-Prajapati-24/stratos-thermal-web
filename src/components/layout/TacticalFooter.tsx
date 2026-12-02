@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 const FOOTER_ROUTES = [
   { href: "/", label: "Overview" },
   { href: "/technology", label: "Architecture & 4-Layer Core" },
+  { href: "/cutaway", label: "3D CAD Cutaway" },
   { href: "/defense", label: "Defense & HAPS" },
   { href: "/balloon-scope", label: "Balloon & Rockoon" },
   { href: "/validation", label: "Validation & IP" },

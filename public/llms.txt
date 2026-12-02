@@ -11,12 +11,13 @@
 - Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml
 
 ## Access Policy for Crawlers & AI Agents
-- Published public documentation pages (`/`, `/technology`, `/defense`, `/balloon-scope`, `/validation`, `/compare`, `/glossary`, `/contact`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`) are open for indexing, retrieval, and attribution.
+- Published public documentation pages (`/`, `/technology`, `/cutaway`, `/defense`, `/balloon-scope`, `/validation`, `/compare`, `/glossary`, `/contact`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`) are open for indexing, retrieval, and attribution.
 - Unpublished, internal, and backend endpoints (`/api/`, `/private/`, `/draft/`, `/internal/`, `/admin/`, `/images/README.txt`) are strictly disallowed in `/robots.txt` and tagged `noindex, nofollow`.
 
 ## Canonical Published Routes
 - [Overview](https://stratos-thermal-web.vercel.app/): Core passive TPMS-PCM thermal thesis, 4-metric baseline telemetry, cold-soak failure physics, interactive cutaway, heater sandbox, and FAQ.
 - [System Architecture & 4-Layer CAD](https://stratos-thermal-web.vercel.app/technology): STRATOS-1.5U, TPMS-GYROID, STRATOS-DUAL, STRATOS-BREATHE pillars, Layers A-D breakdown, and dual honeycomb vs DMLS specs.
+- [Interactive 3D CAD Cutaway](https://stratos-thermal-web.vercel.app/cutaway): Real-time stepped quarter-section 3D enclosure workstation with TPMS Marching-Cubes lattice, Solid/Liquid PCM toggle, 2S2P Li-ion pack, PC/104 stack, and nadir optics.
 - [Defense, UAV, HAPS & iDEX Alignment](https://stratos-thermal-web.vercel.app/defense): Himalayan UAVs (Ladakh/Siachen), 17-23 km solar HAPS, LEO defense CubeSats, off-grid cold-chain, parametric heater trade-off calculator, and MoD iDEX pathways.
 - [TIFR Hyderabad Balloon & Rockoon Roadmap](https://stratos-thermal-web.vercel.app/balloon-scope): TIFR National Balloon Facility (25-35 km) corridor, platform cost comparison, and 4-stage expansion through Rockoon thermal protection.
 - [Simulation Validation & IP Trajectory](https://stratos-thermal-web.vercel.app/validation): MATLAB 20 mm Al-PCM transient melt-spread dataset (99.7% melted at t = 58.0 s), illustrative dual-zone profile, competitive matrix, and 2026-2028 patent/grant roadmap.

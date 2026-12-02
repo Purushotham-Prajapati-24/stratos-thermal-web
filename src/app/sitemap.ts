@@ -8,6 +8,7 @@ const ROUTE_ENTRIES: readonly {
 }[] = [
   { path: "", priority: 1.0, changeFrequency: "weekly" },
   { path: "/technology", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/cutaway", priority: 0.9, changeFrequency: "monthly" },
   { path: "/defense", priority: 0.9, changeFrequency: "monthly" },
   { path: "/validation", priority: 0.9, changeFrequency: "monthly" },
   { path: "/balloon-scope", priority: 0.85, changeFrequency: "monthly" },

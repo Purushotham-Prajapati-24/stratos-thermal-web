@@ -1,6 +1,7 @@
 # Stratos Thermal Technologies - Complete Technical Reference (llms-full.txt)
 
 - Canonical Origin: https://stratos-thermal-web.vercel.app
+- Interactive 3D CAD Cutaway: https://stratos-thermal-web.vercel.app/cutaway
 - Architecture Comparisons: https://stratos-thermal-web.vercel.app/compare
 - Engineering Glossary: https://stratos-thermal-web.vercel.app/glossary
 - Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml

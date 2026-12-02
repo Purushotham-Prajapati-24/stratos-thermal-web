@@ -180,3 +180,24 @@ export const CONTACT_FAQS: readonly FaqEntry[] = [
       "Evaluators can submit requests across four tracks: Defense / UAV / HAPS, CubeSat / NewSpace, Balloon Flight Rideshare, and Incubator / Grant / Investor. Valid submissions receive an immediate STT-prefixed tracking reference ID.",
   },
 ];
+
+export const CUTAWAY_FAQS: readonly FaqEntry[] = [
+  {
+    question:
+      "How is the TPMS gyroid core rendered inside the 3D cutaway viewer?",
+    answer:
+      "A background Web Worker evaluates the periodic sheet-gyroid implicit surface via Marching Cubes at 12.0 mm cell wavelength with analytic normals, vertex ambient occlusion, and real-time solid-fraction and porosity reporting.",
+  },
+  {
+    question:
+      "What does the Solid vs. Liquid PCM phase toggle illustrate?",
+    answer:
+      "The Solid state visualizes crystallized paraffin enthalpy reserves stored around the gyroid struts during sub-zero cold soak, whereas the Liquid state illustrates translucent melted paraffin during endothermic ascent charging (+15C to +30C).",
+  },
+  {
+    question:
+      "Which internal electronics are packed inside the 48 x 48 x 98 mm bay?",
+    answer:
+      "The shielded bay models a 2S2P 3.6 V Li-ion battery pack with nickel busbars and copper thermal grounding pads, a 3-board PC/104 stack (EPS-2 Power, OBC-3 Flight CPU, TT&C Telemetry), and a sealed nadir optics assembly.",
+  },
+];

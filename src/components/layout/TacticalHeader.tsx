@@ -21,6 +21,7 @@ import { cn } from "@/lib/cn";
 const NAV_LINKS = [
   { href: "/", label: "Overview" },
   { href: "/technology", label: "Technology" },
+  { href: "/cutaway", label: "3D Cutaway" },
   { href: "/defense", label: "Defense" },
   { href: "/balloon-scope", label: "Balloon" },
   { href: "/validation", label: "Validation" },
@@ -101,7 +102,7 @@ export function TacticalHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-sm px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "relative rounded-sm px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-3",
                   isActive
                     ? "text-ink-primary"
                     : "text-ink-secondary hover:text-ink-primary",

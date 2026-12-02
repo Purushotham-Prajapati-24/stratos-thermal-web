@@ -3,6 +3,7 @@ import type { VerificationLevel } from "@/types/aerospace";
 export type RoutePath =
   | "/"
   | "/technology"
+  | "/cutaway"
   | "/defense"
   | "/balloon-scope"
   | "/validation"
@@ -13,6 +14,7 @@ export type RoutePath =
 export const ALL_ROUTE_PATHS: readonly RoutePath[] = [
   "/",
   "/technology",
+  "/cutaway",
   "/defense",
   "/balloon-scope",
   "/validation",
@@ -482,10 +484,67 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
       },
     ],
     relatedRoutes: [
-      { href: "/technology", label: "Review 1.5U Specifications First" },
+      { href: "/cutaway", label: "Launch Interactive 3D Cutaway" },
       { href: "/validation", label: "Review MATLAB & IP Roadmap" },
       { href: "/compare", label: "Compare vs Active Heaters" },
     ],
     faqHeading: "Evaluation & Origin FAQ",
+  },
+  "/cutaway": {
+    path: "/cutaway",
+    pageName: "3D CAD Cutaway",
+    title: "Interactive 3D CAD Cutaway Workbench",
+    description:
+      "Orbit the STRATOS-1.5U 3D cutaway showing the 12 mm Al 3003 TPMS gyroid, 220 kJ/kg paraffin PCM, 2S2P Li-ion pack, PC/104 stack, and nadir optics.",
+    headline:
+      "STRATOS-1.5U Interactive 3D Enclosure CAD Cutaway and Subsystems",
+    pageKind: "techArticle",
+    keywords: [
+      "STRATOS-1.5U 3D CAD cutaway",
+      "TPMS gyroid WebGL visualization",
+      "Marching cubes sheet gyroid",
+      "Phase Change Material solid liquid visualization",
+      "2S2P Li-ion aerospace battery bay CAD",
+      "PC/104 CubeSat thermal enclosure",
+    ],
+    tldrQuestion:
+      "What does the interactive STRATOS-1.5U 3D cutaway model demonstrate?",
+    tldrAnswer:
+      "The stepped quarter-section 3D CAD model renders every physical barrier of the 100 x 100 x 150 mm zero-power enclosure: the 12.0 mm composite/EPE/aerogel shell, procedurally meshed Al 3003 TPMS sheet gyroid lattice, switchable Solid/Liquid 220 kJ/kg paraffin PCM core, 2.0 mm Al distribution plate, and protected 2S2P Li-ion, PC/104, and nadir optics payload.",
+    tldrTakeaways: [
+      "Toggle visibility on all five physical assemblies and inspect sub-component geometry via 3D hover picking.",
+      "Switch Macro-PCM state between Solid and Liquid phases and project Orthographic or Perspective views.",
+      "Every engineering target metric carries explicit verification tagging (~60% mass cut flagged Design Target).",
+    ],
+    tldrVerification: "CAD_ARCHITECTURE",
+    definitionTerm: "Stepped Quarter-Section 1.5U Cutaway",
+    definitionSummary:
+      "refers to the 6 mm and 8 mm staggered CAD section cuts exposing the 12.0 mm outer insulation stack, Al 3003 TPMS gyroid core, 2.0 mm inner plate, and 48 x 48 x 98 mm electronics cavity simultaneously.",
+    definedTerms: [
+      {
+        term: "Stepped Quarter-Section 1.5U Cutaway",
+        definition:
+          "Staggered quarter-quadrant sectioning with 3 mm insulation edge chamfers exposing composite skin, EPE foam, aerogel, gyroid lattice, PCM fill, distribution wall, and avionics bay in one view.",
+      },
+      {
+        term: "Marching-Cubes Sheet Gyroid Lattice",
+        definition:
+          "Procedurally evaluated implicit minimal-surface lattice (12.0 mm cell, k > 150 W/m*K) computed in a background Web Worker with analytic gradient normals.",
+      },
+    ],
+    relatedRoutes: [
+      { href: "/technology", label: "Explore 4-Layer Dual Specs" },
+      { href: "/validation", label: "View MATLAB 58.0 s Melt Dataset" },
+      { href: "/compare", label: "Compare TPMS vs Honeycomb" },
+    ],
+    listItems: [
+      { name: "Outer Insulation Shell (12.0 mm Composite / EPE / Aerogel)" },
+      { name: "Al 3003 TPMS Sheet Gyroid Core (12 mm cell)" },
+      { name: "Macro-PCM Paraffin Fill (220 kJ/kg, Solid/Liquid Toggle)" },
+      { name: "Inner Distribution Plate (2.0 mm Al + Cu Grounding Pads)" },
+      { name: "Protected Avionics Bay (2S2P Li-Ion + PC/104 + Nadir Optics)" },
+    ],
+    faqHeading: "3D CAD Cutaway & Subsystems FAQ",
+    includeHardwareModel: true,
   },
 };
