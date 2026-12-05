@@ -12,7 +12,6 @@ import {
 } from "@phosphor-icons/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { VerificationPill } from "@/components/ui/VerificationPill";
 import { CUTAWAY_MODES, THERMAL_LAYERS } from "@/data/systems";
 import { cn } from "@/lib/cn";
@@ -69,32 +68,36 @@ export function CutawayExplorer() {
           </p>
         </div>
 
-        <Tabs
-          value={activeMode}
-          onValueChange={(value) => {
-            setActiveMode(value as CutawayModeId);
-            setWorkbenchRequested(true);
-          }}
+        <div
+          role="group"
+          aria-label="Thermal operating mode selector"
+          className="flex h-auto flex-wrap justify-start gap-1 bg-canvas p-1"
         >
-          <TabsList
-            aria-label="Thermal operating mode selector"
-            className="flex h-auto flex-wrap justify-start gap-1 bg-canvas p-1"
-          >
-            {CUTAWAY_MODES.map((mode) => {
-              const Icon = MODE_ICON[mode.id];
-              return (
-                <TabsTrigger
-                  key={mode.id}
-                  value={mode.id}
-                  className="px-3 py-1.5 text-xs font-medium data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-on-primary"
-                >
-                  <Icon size={15} weight="duotone" aria-hidden="true" />
-                  <span>{mode.label}</span>
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-        </Tabs>
+          {CUTAWAY_MODES.map((mode) => {
+            const Icon = MODE_ICON[mode.id];
+            const isActive = mode.id === activeMode;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  setActiveMode(mode.id);
+                  setWorkbenchRequested(true);
+                }}
+                className={cn(
+                  "inline-flex items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-medium transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                  isActive
+                    ? "border-primary bg-primary text-on-primary"
+                    : "border-transparent text-ink-secondary hover:text-ink-primary",
+                )}
+              >
+                <Icon size={15} weight="duotone" aria-hidden="true" />
+                <span>{mode.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </CardHeader>
 
       <div className="border-b border-grid bg-canvas px-5 py-3.5 sm:px-6">
