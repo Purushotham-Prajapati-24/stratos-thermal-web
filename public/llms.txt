@@ -2,28 +2,28 @@
 
 > Zero-power passive thermal shielding metamaterial enclosures engineered for sub-zero defense UAVs, solar HAPS, LEO CubeSats, stratospheric balloons, and Rockoons.
 
-- Domain: https://stratos-thermal-web.vercel.app
+- Domain: https://stratos.thermal.purush.dev
 - Lead Engineer & Inventor: Pranay Rao (also cited as Pranay Rao Shirsat, Mechanical Engineer)
 - Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally, Hyderabad, Telangana, India (NAAC A++ 3.68/4.0, NIRF 151-200)
 - IP Priority: Form 2 Indian Provisional Patent Specification drafted 9 September 2026
 - Updated: 2026-12-02
-- Extended Machine-Readable Technical Reference: https://stratos-thermal-web.vercel.app/llms-full.txt
-- Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml
+- Extended Machine-Readable Technical Reference: https://stratos.thermal.purush.dev/llms-full.txt
+- Syndication Feed: https://stratos.thermal.purush.dev/feed.xml
 
 ## Access Policy for Crawlers & AI Agents
 - Published public documentation pages (`/`, `/technology`, `/cutaway`, `/defense`, `/balloon-scope`, `/validation`, `/compare`, `/glossary`, `/contact`, `/llms.txt`, `/llms-full.txt`, `/feed.xml`) are open for indexing, retrieval, and attribution.
 - Unpublished, internal, and backend endpoints (`/api/`, `/private/`, `/draft/`, `/internal/`, `/admin/`, `/images/README.txt`) are strictly disallowed in `/robots.txt` and tagged `noindex, nofollow`.
 
 ## Canonical Published Routes
-- [Overview](https://stratos-thermal-web.vercel.app/): Core passive TPMS-PCM thermal thesis, 4-metric baseline telemetry, cold-soak failure physics, interactive cutaway, heater sandbox, and FAQ.
-- [System Architecture & 4-Layer CAD](https://stratos-thermal-web.vercel.app/technology): STRATOS-1.5U, TPMS-GYROID, STRATOS-DUAL, STRATOS-BREATHE pillars, Layers A-D breakdown, and dual honeycomb vs DMLS specs.
-- [Interactive 3D CAD Cutaway](https://stratos-thermal-web.vercel.app/cutaway): Real-time stepped quarter-section 3D enclosure workstation with TPMS Marching-Cubes lattice, Solid/Liquid PCM toggle, 2S2P Li-ion pack, PC/104 stack, and nadir optics.
-- [Defense, UAV, HAPS & iDEX Alignment](https://stratos-thermal-web.vercel.app/defense): Himalayan UAVs (Ladakh/Siachen), 17-23 km solar HAPS, LEO defense CubeSats, off-grid cold-chain, parametric heater trade-off calculator, and MoD iDEX pathways.
-- [TIFR Hyderabad Balloon & Rockoon Roadmap](https://stratos-thermal-web.vercel.app/balloon-scope): TIFR National Balloon Facility (25-35 km) corridor, platform cost comparison, and 4-stage expansion through Rockoon thermal protection.
-- [Simulation Validation & IP Trajectory](https://stratos-thermal-web.vercel.app/validation): MATLAB 20 mm Al-PCM transient melt-spread dataset (99.7% melted at t = 58.0 s), illustrative dual-zone profile, competitive matrix, and 2026-2028 patent/grant roadmap.
-- [Architecture Comparisons](https://stratos-thermal-web.vercel.app/compare): Head-to-head engineering trade-offs comparing TPMS-PCM vs active Kapton heaters, DMLS TPMS gyroid vs Al 3003 honeycomb, and TIFR balloon vs LEO qualification.
-- [Aerospace Thermal Glossary](https://stratos-thermal-web.vercel.app/glossary): Standardized definitions for STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance collapse, STRATOS-DUAL, STRATOS-BREATHE, and Rockoons.
-- [Inquiry & Engineering Origin](https://stratos-thermal-web.vercel.app/contact): VNR VJIET R&D facilities and multi-track Technical Dossier Console.
+- [Overview](https://stratos.thermal.purush.dev/): Core passive TPMS-PCM thermal thesis, 4-metric baseline telemetry, cold-soak failure physics, interactive cutaway, heater sandbox, and FAQ.
+- [System Architecture & 4-Layer CAD](https://stratos.thermal.purush.dev/technology): STRATOS-1.5U, TPMS-GYROID, STRATOS-DUAL, STRATOS-BREATHE pillars, Layers A-D breakdown, and dual honeycomb vs DMLS specs.
+- [Interactive 3D CAD Cutaway](https://stratos.thermal.purush.dev/cutaway): Real-time stepped quarter-section 3D enclosure workstation with TPMS Marching-Cubes lattice, Solid/Liquid PCM toggle, 2S2P Li-ion pack, PC/104 stack, and nadir optics.
+- [Defense, UAV, HAPS & iDEX Alignment](https://stratos.thermal.purush.dev/defense): Himalayan UAVs (Ladakh/Siachen), 17-23 km solar HAPS, LEO defense CubeSats, off-grid cold-chain, parametric heater trade-off calculator, and MoD iDEX pathways.
+- [TIFR Hyderabad Balloon & Rockoon Roadmap](https://stratos.thermal.purush.dev/balloon-scope): TIFR National Balloon Facility (25-35 km) corridor, platform cost comparison, and 4-stage expansion through Rockoon thermal protection.
+- [Simulation Validation & IP Trajectory](https://stratos.thermal.purush.dev/validation): MATLAB 20 mm Al-PCM transient melt-spread dataset (99.7% melted at t = 58.0 s), illustrative dual-zone profile, competitive matrix, and 2026-2028 patent/grant roadmap.
+- [Architecture Comparisons](https://stratos.thermal.purush.dev/compare): Head-to-head engineering trade-offs comparing TPMS-PCM vs active Kapton heaters, DMLS TPMS gyroid vs Al 3003 honeycomb, and TIFR balloon vs LEO qualification.
+- [Aerospace Thermal Glossary](https://stratos.thermal.purush.dev/glossary): Standardized definitions for STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance collapse, STRATOS-DUAL, STRATOS-BREATHE, and Rockoons.
+- [Inquiry & Engineering Origin](https://stratos.thermal.purush.dev/contact): VNR VJIET R&D facilities and multi-track Technical Dossier Console.
 
 ## Verified Engineering Facts & Data Honesty Scope
 - Ambient Envelope [Provisional Spec]: 11-35 km stratospheric conditions (-50C to -75C, -60C nominal design point, < 10 hPa pressure, > 90% natural convection drop).

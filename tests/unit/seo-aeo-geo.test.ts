@@ -42,7 +42,7 @@ const FAQ_MAP: Record<RoutePath, readonly FaqEntry[]> = {
 describe("SEO, GEO & AEO Governance Verification", () => {
   it("anchors SITE_URL to the production domain with no trailing slash", () => {
     assert.equal(SITE_URL.endsWith("/"), false);
-    assert.equal(SITE_URL, "https://stratos-thermal-web.vercel.app");
+    assert.equal(SITE_URL, "https://stratos.thermal.purush.dev");
   });
 
   it("enforces title (45-62 chars), description (130-160 chars), and answer-first bounds across all 9 routes", () => {
@@ -171,7 +171,7 @@ describe("SEO, GEO & AEO Governance Verification", () => {
         path.join(rootDir, "public", fileName),
         "utf8",
       );
-      assert.ok(content.includes("https://stratos-thermal-web.vercel.app"));
+      assert.ok(content.includes("https://stratos.thermal.purush.dev"));
       assert.ok(content.includes("/compare"));
       assert.ok(content.includes("/glossary"));
       assert.equal(/\u2014|\u2013/.test(content), false);

@@ -1,7 +1,7 @@
 import process from "node:process";
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://stratos-thermal-web.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://stratos.thermal.purush.dev"
 ).replace(/\/$/, "");
 const INDEXNOW_KEY =
   process.env.INDEXNOW_KEY || "7c4e9b2a1f8d4e60a3c5b9e2d1f7a408";

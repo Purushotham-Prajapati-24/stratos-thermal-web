@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://stratos-thermal-web.vercel.app";
+  "https://stratos.thermal.purush.dev";
 const INDEXNOW_KEY =
   process.env.INDEXNOW_KEY?.trim() || "7c4e9b2a1f8d4e60a3c5b9e2d1f7a408";
 

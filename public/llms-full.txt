@@ -1,10 +1,10 @@
 # Stratos Thermal Technologies - Complete Technical Reference (llms-full.txt)
 
-- Canonical Origin: https://stratos-thermal-web.vercel.app
-- Interactive 3D CAD Cutaway: https://stratos-thermal-web.vercel.app/cutaway
-- Architecture Comparisons: https://stratos-thermal-web.vercel.app/compare
-- Engineering Glossary: https://stratos-thermal-web.vercel.app/glossary
-- Syndication Feed: https://stratos-thermal-web.vercel.app/feed.xml
+- Canonical Origin: https://stratos.thermal.purush.dev
+- Interactive 3D CAD Cutaway: https://stratos.thermal.purush.dev/cutaway
+- Architecture Comparisons: https://stratos.thermal.purush.dev/compare
+- Engineering Glossary: https://stratos.thermal.purush.dev/glossary
+- Syndication Feed: https://stratos.thermal.purush.dev/feed.xml
 - Lead Engineer & Sole Inventor: Pranay Rao (Pranay Rao Shirsat), Mechanical Engineer
 - Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally / Pragathi Nagar, Hyderabad, Telangana, India (est. 1995, 21-acre campus, NAAC A++ 3.68/4.0, NIRF Engineering 151-200)
 - IP Anchor: Form 2 Indian Provisional Patent Specification drafted 9 September 2026 ("Zero-Power Passive Thermal Regulation Apparatus and Enclosure for High-Altitude Stratospheric Payloads")
@@ -90,4 +90,4 @@ Explicit Disclosure Boundaries:
 - **How does Stratos Thermal protect avionics without electric heaters?** By pairing a low-emissivity radiant barrier, 12.0 mm aerogel composite shell, and an Aluminum 3003 / AlSi10Mg gyroid lattice infiltrated with 220 kJ/kg latent PCM to maintain 0-35C inside the bay at 0 W active draw.
 - **Why do raw PCMs fail alone at -50C to -75C?** Unassisted paraffin PCM (~0.2 W/m*K) freezes rapidly on its exterior boundary into an insulating crust that isolates stored latent heat from central electronics.
 - **Why upgrade from aluminum honeycomb to TPMS Sheet Gyroid?** Continuous 3D minimal surfaces eliminate stagnant fluid pockets inside 120-degree hex corners while maintaining k > 150 W/m*K aluminum thermal paths.
-- **Contact & Dossier Requests:** Submit inquiries across Defense/UAV/HAPS, CubeSat/NewSpace, Balloon Flight Rideshare, or Incubator/Grant/Investor tracks at https://stratos-thermal-web.vercel.app/contact#dossier-console.
+- **Contact & Dossier Requests:** Submit inquiries across Defense/UAV/HAPS, CubeSat/NewSpace, Balloon Flight Rideshare, or Incubator/Grant/Investor tracks at https://stratos.thermal.purush.dev/contact#dossier-console.
