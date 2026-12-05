@@ -38,7 +38,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
-const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+const bingVerification =
+  process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() ||
+  "8E5FB34607995D1EB532E1A90C644FD0";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
