@@ -37,7 +37,9 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const gscVerification =
+  process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() ||
+  "iIJQn7o2qw1Vd9gU6X7PyQd9GwzWFfmIzemBW1Li99E";
 const bingVerification =
   process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() ||
   "8E5FB34607995D1EB532E1A90C644FD0";
