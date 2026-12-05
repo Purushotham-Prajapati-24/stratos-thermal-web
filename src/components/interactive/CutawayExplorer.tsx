@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -9,7 +10,6 @@ import {
   Snowflake,
   Wind,
 } from "@phosphor-icons/react";
-import { StratosCutawayWorkbench } from "@/components/interactive/StratosCutawayWorkbench";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -17,6 +17,14 @@ import { VerificationPill } from "@/components/ui/VerificationPill";
 import { CUTAWAY_MODES, THERMAL_LAYERS } from "@/data/systems";
 import { cn } from "@/lib/cn";
 import type { CutawayModeId, ThermalLayerId } from "@/types/aerospace";
+
+const DeferredCutawayWorkbench = dynamic(
+  () =>
+    import("@/components/interactive/StratosCutawayWorkbench").then(
+      ({ StratosCutawayWorkbench }) => StratosCutawayWorkbench,
+    ),
+  { ssr: false },
+);
 
 const MODE_ICON: Record<CutawayModeId, typeof Flame> = {
   ascent: Flame,
@@ -30,6 +38,7 @@ const MODE_ICON: Record<CutawayModeId, typeof Flame> = {
  */
 export function CutawayExplorer() {
   const shouldReduceMotion = useReducedMotion();
+  const [workbenchRequested, setWorkbenchRequested] = useState(false);
   const [activeMode, setActiveMode] = useState<CutawayModeId>("cold-soak");
   const [activeLayer, setActiveLayer] = useState<ThermalLayerId>("C");
 
@@ -62,7 +71,10 @@ export function CutawayExplorer() {
 
         <Tabs
           value={activeMode}
-          onValueChange={(value) => setActiveMode(value as CutawayModeId)}
+          onValueChange={(value) => {
+            setActiveMode(value as CutawayModeId);
+            setWorkbenchRequested(true);
+          }}
         >
           <TabsList
             aria-label="Thermal operating mode selector"
@@ -109,12 +121,60 @@ export function CutawayExplorer() {
       </div>
 
       <CardContent className="px-0">
-        <StratosCutawayWorkbench
-          variant="embedded"
-          activeMode={activeMode}
-          focusedLayer={activeLayer}
-          onLayerFocus={setActiveLayer}
-        />
+        <div id="cutaway-workbench-slot">
+          <div className="space-y-5 border-b border-grid bg-canvas p-5 sm:p-6">
+            <div>
+              <p className="font-display text-sm font-bold text-ink-primary">
+                Interactive 3D model · STRATOS-1.5U
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                Load the 3D viewer when you want to explore it. Its layer
+                specifications are available below without WebGL.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                {!workbenchRequested && (
+                  <button
+                    type="button"
+                    onClick={() => setWorkbenchRequested(true)}
+                    className="rounded-sm border border-primary bg-primary px-3 py-2 text-xs font-semibold text-on-primary hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    Load interactive 3D model
+                  </button>
+                )}
+                <Link
+                  href="/cutaway"
+                  className="inline-flex items-center gap-1 rounded-sm border border-grid bg-surface px-3 py-2 text-xs font-medium text-primary-ink hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Open full CAD workstation
+                </Link>
+              </div>
+            </div>
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {THERMAL_LAYERS.map((layer) => (
+                <div
+                  key={layer.id}
+                  className="rounded-md border border-grid bg-surface p-3"
+                >
+                  <dt className="font-display text-sm font-semibold text-ink-primary">
+                    {layer.code} · {layer.name}
+                  </dt>
+                  <dd className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                    {layer.role}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {workbenchRequested && (
+            <DeferredCutawayWorkbench
+              variant="embedded"
+              activeMode={activeMode}
+              focusedLayer={activeLayer}
+              onLayerFocus={setActiveLayer}
+            />
+          )}
+        </div>
 
         <div className="border-t border-grid bg-surface p-5 sm:p-6">
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
