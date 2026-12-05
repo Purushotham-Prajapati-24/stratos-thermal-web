@@ -156,6 +156,11 @@ describe("SEO, GEO & AEO Governance Verification", () => {
       .trim();
     assert.equal(keyFile, INDEXNOW_KEY);
 
+    for (const iconFile of ["favicon.ico", "icon-48.png", "icon-96.png", "icon-192.png", "apple-touch-icon.png", "icon.svg"]) {
+      const stat = fs.statSync(path.join(rootDir, "public", iconFile));
+      assert.ok(stat.size > 100, `Missing or empty public/${iconFile}`);
+    }
+
     const robotsSrc = fs.readFileSync(
       path.join(rootDir, "src", "app", "robots.ts"),
       "utf8",
