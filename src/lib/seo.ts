@@ -232,38 +232,9 @@ export function buildPageJsonLd(params: {
   const ogImageUrl = getOgImageUrl(params.path);
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const webpageId = `${canonicalUrl}#webpage`;
-
-  const breadcrumbs =
-    params.path === "/"
-      ? [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Overview",
-            item: SITE_URL,
-          },
-        ]
-      : [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Overview",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: params.pageName,
-            item: canonicalUrl,
-          },
-        ];
+  const hasBreadcrumb = params.path !== "/";
 
   const graph: Record<string, unknown>[] = [
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: breadcrumbs,
-    },
     {
       "@type": params.pageKind === "contact" ? "ContactPage" : "WebPage",
       "@id": webpageId,
@@ -273,7 +244,7 @@ export function buildPageJsonLd(params: {
       inLanguage: "en-IN",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
-      breadcrumb: { "@id": breadcrumbId },
+      ...(hasBreadcrumb && { breadcrumb: { "@id": breadcrumbId } }),
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: ogImageUrl,
@@ -288,6 +259,17 @@ export function buildPageJsonLd(params: {
       },
     },
   ];
+
+  if (hasBreadcrumb) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Overview", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: params.pageName, item: canonicalUrl },
+      ],
+    });
+  }
 
   if (params.pageKind !== "contact") {
     graph.push({

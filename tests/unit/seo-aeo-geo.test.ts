@@ -120,7 +120,13 @@ describe("SEO, GEO & AEO Governance Verification", () => {
       const nodes = pageGraph["@graph"] as Array<Record<string, unknown>>;
       const types = new Set(nodes.map((node) => node["@type"]));
 
-      assert.ok(types.has("BreadcrumbList"));
+      const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
+      if (route === "/") {
+        assert.equal(breadcrumb, undefined);
+        assert.equal(nodes.find((node) => node["@type"] === "WebPage")?.breadcrumb, undefined);
+      } else {
+        assert.equal((breadcrumb?.itemListElement as unknown[])?.length, 2);
+      }
       assert.ok(types.has("DefinedTermSet"));
       assert.ok(types.has("FAQPage"));
       assert.equal(

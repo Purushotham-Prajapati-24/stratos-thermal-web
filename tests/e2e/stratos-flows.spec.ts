@@ -392,7 +392,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
         }
       }
       expect(parsedTypes.has("Organization")).toBe(true);
-      expect(parsedTypes.has("BreadcrumbList")).toBe(true);
+      expect(parsedTypes.has("BreadcrumbList")).toBe(route !== "/");
       expect(parsedTypes.has("FAQPage")).toBe(true);
     }
   });

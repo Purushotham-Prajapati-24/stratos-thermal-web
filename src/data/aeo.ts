@@ -59,11 +59,11 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
   "/": {
     path: "/",
     pageName: "Overview",
-    title: "Zero-Power TPMS & PCM Thermal Shielding",
+    title: "Passive Thermal Shielding for Aerospace",
     description:
-      "Zero-power Aluminum 3003 TPMS and 220 kJ/kg PCM enclosures protect UAVs, HAPS, and CubeSats at -50C to -75C with zero heaters. Incubated at VNR VJIET.",
+      "Passive thermal shielding for aerospace electronics. Stratos Thermal combines aluminum lattices and phase change material to buffer cold without heaters.",
     headline:
-      "Stratos Thermal Technologies: Zero-Power TPMS and PCM Aerospace Thermal Shielding",
+      "Passive Thermal Shielding for Aerospace Electronics",
     pageKind: "home",
     keywords: [
       "Stratos Thermal Technologies",

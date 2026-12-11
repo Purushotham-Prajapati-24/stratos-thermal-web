@@ -33,14 +33,15 @@ export function HeroSection({ heading }: HeroSectionProps) {
 
             {heading ?? (
               <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink-primary leading-[1.03] sm:text-5xl lg:text-[54px]">
-                Zero-Power TPMS &amp; PCM Thermal Shielding
+                Passive Thermal Shielding for Aerospace Electronics
               </h1>
             )}
 
             <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Stratos Thermal enclosures pair Aluminum 3003 TPMS lattices with
-              220 kJ/kg Phase Change Material to protect UAV, HAPS, and CubeSat
-              avionics at -50C to -75C without electric heaters.
+              Stratos Thermal is developing passive thermal shielding for
+              aerospace electronics. An aluminum lattice spreads heat through
+              a phase change material that stores and releases it without an
+              electric heater.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
