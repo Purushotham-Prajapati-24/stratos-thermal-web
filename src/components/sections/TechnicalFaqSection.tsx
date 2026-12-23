@@ -7,6 +7,7 @@ import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
   buildPageJsonLd,
+  MODIFIED_DISPLAY,
   MODIFIED_ISO,
   PUBLISHED_ISO,
 } from "@/lib/seo";
@@ -77,7 +78,7 @@ export function TechnicalFaqSection({
               <span aria-hidden="true">&middot;</span>
               <time dateTime={PUBLISHED_ISO}>Published Sep 9, 2026</time>
               <span aria-hidden="true">&middot;</span>
-              <time dateTime={MODIFIED_ISO}>Updated Dec 2, 2026</time>
+              <time dateTime={MODIFIED_ISO}>Updated {MODIFIED_DISPLAY}</time>
             </div>
           </div>
 

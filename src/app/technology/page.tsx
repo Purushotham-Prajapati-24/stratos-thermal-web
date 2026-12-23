@@ -7,6 +7,7 @@ import { TechnicalFaqSection } from "../../components/sections/TechnicalFaqSecti
 import { RelatedSpecsNav } from "../../components/seo/RelatedSpecsNav";
 import { RouteBreadcrumbs } from "../../components/seo/RouteBreadcrumbs";
 import { ActionButton } from "../../components/ui/ActionButton";
+import { EngineeringAssetSlot } from "../../components/ui/EngineeringAssetSlot";
 import { ROUTE_AEO_SPECS } from "../../data/aeo";
 import { TECHNOLOGY_FAQS } from "../../data/faq";
 import { buildRouteMetadata } from "../../lib/seo";
@@ -65,6 +66,31 @@ export default function TechnologyPage() {
       </section>
 
       <DualSpecMatrix />
+
+      <section
+        aria-label="STRATOS-1.5U CAD drawings and orthographic cross-sections"
+        className="border-b border-grid bg-surface py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+              STRATOS-1.5U CAD Plates &amp; Orthographic Cross-Sections
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+              Rendered isometric cutaway and orthographic front, top, and side
+              projections of the 100 x 100 x 150 mm passive TPMS-PCM assembly.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <EngineeringAssetSlot assetId="fig1_isometric" />
+            <EngineeringAssetSlot assetId="fig2_front" />
+            <EngineeringAssetSlot assetId="fig3_top" />
+            <EngineeringAssetSlot assetId="fig4_side" />
+          </div>
+        </div>
+      </section>
+
       <AltitudeEnvelopeScrub />
       <RelatedSpecsNav links={spec.relatedRoutes} surface="surface" />
       <TechnicalFaqSection

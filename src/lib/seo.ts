@@ -14,7 +14,13 @@ export const AUTHOR_NAME = "Pranay Rao";
 export const AUTHOR_ALT_NAME = "Pranay Rao Shirsat";
 export const AUTHOR_ROLE = "Mechanical Engineer";
 export const PUBLISHED_ISO = "2026-09-09";
-export const MODIFIED_ISO = "2026-12-02";
+export const MODIFIED_ISO = "2026-12-15";
+export const MODIFIED_DISPLAY = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${MODIFIED_ISO}T00:00:00Z`));
 
 const VNR_VJIET_AFFILIATION = {
   "@type": "EducationalOrganization",
@@ -30,6 +36,32 @@ export function getOgImageUrl(path: string): string {
   return path === "/"
     ? `${SITE_URL}/opengraph-image`
     : `${SITE_URL}${path}/opengraph-image`;
+}
+
+const CAD_FIGURE_PATHS = [
+  "/images/fig1_isometric.png",
+  "/images/fig2_front.png",
+  "/images/fig3_top.png",
+  "/images/fig4_side.png",
+] as const;
+
+const MATLAB_FIGURE_PATH = "/images/fig5_matlab.png";
+
+export function getRouteFigureUrls(path: RoutePath | string): string[] {
+  if (path === "/") {
+    return [`${SITE_URL}${CAD_FIGURE_PATHS[0]}`];
+  }
+  if (path === "/technology" || path === "/cutaway") {
+    return CAD_FIGURE_PATHS.map((fig) => `${SITE_URL}${fig}`);
+  }
+  if (path === "/validation") {
+    return [`${SITE_URL}${MATLAB_FIGURE_PATH}`];
+  }
+  return [];
+}
+
+export function getRouteSitemapImages(path: RoutePath | string): string[] {
+  return [getOgImageUrl(path), ...getRouteFigureUrls(path)];
 }
 
 export function buildRouteMetadata(path: RoutePath): Metadata;
@@ -64,7 +96,9 @@ export function buildRouteMetadata(
 
   const canonicalUrl = getCanonicalUrl(path);
   const ogImageUrl = getOgImageUrl(path);
-  const fullTitle = `${title} | Stratos Thermal`;
+  const fullTitle = title.includes("Stratos Thermal")
+    ? title
+    : `${title} | Stratos Thermal`;
   const isArticle = spec ? spec.pageKind === "techArticle" : false;
 
   return {
@@ -178,6 +212,7 @@ export function buildOrganizationJsonLd() {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         name: SITE_NAME,
+        alternateName: "Stratos Thermal",
         url: SITE_URL,
         inLanguage: "en-IN",
         copyrightYear: 2026,
@@ -208,6 +243,7 @@ export function buildOrganizationJsonLd() {
         description:
           "R&D initiative anchored at VNR VJIET Hyderabad advancing 0 W passive thermal containment from MATLAB transient conduction simulation toward DMLS TVAC testing and 35 km TIFR balloon qualification.",
         url: `${SITE_URL}/validation`,
+      image: [`${SITE_URL}${MATLAB_FIGURE_PATH}`],
         founder: { "@id": `${SITE_URL}/#founder` },
         sponsor: VNR_VJIET_AFFILIATION,
       },
@@ -230,6 +266,8 @@ export function buildPageJsonLd(params: {
 }) {
   const canonicalUrl = getCanonicalUrl(params.path);
   const ogImageUrl = getOgImageUrl(params.path);
+  const routeImages = getRouteSitemapImages(params.path);
+  const cadFigureUrls = getRouteFigureUrls("/technology");
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const webpageId = `${canonicalUrl}#webpage`;
   const hasBreadcrumb = params.path !== "/";
@@ -284,7 +322,7 @@ export function buildPageJsonLd(params: {
       isAccessibleForFree: true,
       isBasedOn: { "@id": `${SITE_URL}/#research-project` },
       mainEntityOfPage: { "@id": webpageId },
-      image: [ogImageUrl],
+      image: routeImages,
       keywords: params.keywords ? params.keywords.join(", ") : undefined,
       author: { "@id": `${SITE_URL}/#founder` },
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -299,7 +337,7 @@ export function buildPageJsonLd(params: {
       model: "STRATOS-1.5U",
       description:
         "100 x 100 x 150 mm (1.5U) zero-power aerospace thermal containment CAD model pairing a stratified IR/aerogel shell with Aluminum 3003 / AlSi10Mg TPMS Gyroid lattice and 220 kJ/kg latent PCM core.",
-      image: getOgImageUrl("/technology"),
+      image: [getOgImageUrl("/technology"), ...cadFigureUrls],
       url: `${SITE_URL}/technology`,
       brand: {
         "@type": "Brand",
@@ -339,6 +377,7 @@ export function buildPageJsonLd(params: {
       description:
         "Transient conduction simulation points (0.0 s to 58.0 s) tracking melt fraction percentage (99.7% at 58.0 s), peak temperature (109.3C), and mid-plane temperature across a 20 mm aluminum-PCM periodic lattice cell.",
       url: `${SITE_URL}/validation`,
+      image: [`${SITE_URL}${MATLAB_FIGURE_PATH}`],
       creator: { "@id": `${SITE_URL}/#founder` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       datePublished: PUBLISHED_ISO,

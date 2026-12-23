@@ -6,7 +6,7 @@
 - Lead Engineer & Inventor: Pranay Rao (also cited as Pranay Rao Shirsat, Mechanical Engineer)
 - Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally, Hyderabad, Telangana, India (NAAC A++ 3.68/4.0, NIRF 151-200)
 - IP Priority: Form 2 Indian Provisional Patent Specification drafted 9 September 2026
-- Updated: 2026-12-02
+- Updated: 2026-12-15
 - Extended Machine-Readable Technical Reference: https://stratos.thermal.purush.dev/llms-full.txt
 - Syndication Feed: https://stratos.thermal.purush.dev/feed.xml
 
@@ -24,6 +24,13 @@
 - [Architecture Comparisons](https://stratos.thermal.purush.dev/compare): Head-to-head engineering trade-offs comparing TPMS-PCM vs active Kapton heaters, DMLS TPMS gyroid vs Al 3003 honeycomb, and TIFR balloon vs LEO qualification.
 - [Aerospace Thermal Glossary](https://stratos.thermal.purush.dev/glossary): Standardized definitions for STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance collapse, STRATOS-DUAL, STRATOS-BREATHE, and Rockoons.
 - [Inquiry & Engineering Origin](https://stratos.thermal.purush.dev/contact): VNR VJIET R&D facilities and multi-track Technical Dossier Console.
+
+## Published Engineering Figures
+- [STRATOS-1.5U Isometric Cutaway Assembly](https://stratos.thermal.purush.dev/images/fig1_isometric.png): 3/4 CAD cutaway showing 12.0 mm shell, TPMS Gyroid lattice, and 48 x 48 x 98 mm inner bay.
+- [Orthographic Front Elevation](https://stratos.thermal.purush.dev/images/fig2_front.png): Stepped bay geometry (6/8 mm structural offsets) and nadir optics bore.
+- [Orthographic Top Cross-Section](https://stratos.thermal.purush.dev/images/fig3_top.png): 0.8 mm skin, 8.2 mm EPE foam, 3.0 mm aerogel, 12.0 mm TPMS cell matrix, and 2.0 mm Al/Cu plate.
+- [Orthographic Side Profile](https://stratos.thermal.purush.dev/images/fig4_side.png): Side section routing latent heat across Cu thermal grounding pads.
+- [MATLAB 4-Panel Lattice Heat-Spread Plot](https://stratos.thermal.purush.dev/images/fig5_matlab.png): 20 mm periodic Al-PCM cell transient simulation (99.7% melted, T_peak = 109.3C at 58.0 s).
 
 ## Verified Engineering Facts & Data Honesty Scope
 - Ambient Envelope [Provisional Spec]: 11-35 km stratospheric conditions (-50C to -75C, -60C nominal design point, < 10 hPa pressure, > 90% natural convection drop).

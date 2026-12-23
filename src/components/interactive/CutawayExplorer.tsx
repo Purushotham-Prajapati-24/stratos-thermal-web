@@ -11,6 +11,7 @@ import {
   Wind,
 } from "@phosphor-icons/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EngineeringAssetSlot } from "@/components/ui/EngineeringAssetSlot";
 import { Separator } from "@/components/ui/separator";
 import { VerificationPill } from "@/components/ui/VerificationPill";
 import { CUTAWAY_MODES, THERMAL_LAYERS } from "@/data/systems";
@@ -152,7 +153,24 @@ export function CutawayExplorer() {
                 </Link>
               </div>
             </div>
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+              {!workbenchRequested && (
+                <div className="lg:col-span-7">
+                  <EngineeringAssetSlot
+                    assetId="fig1_isometric"
+                    activeMode={activeMode}
+                    activeLayer={activeLayer}
+                  />
+                </div>
+              )}
+              <dl
+                className={cn(
+                  "grid grid-cols-1 gap-3 sm:grid-cols-2",
+                  workbenchRequested
+                    ? "lg:col-span-12 lg:grid-cols-4"
+                    : "lg:col-span-5",
+                )}
+              >
               {THERMAL_LAYERS.map((layer) => (
                 <div
                   key={layer.id}
@@ -167,6 +185,7 @@ export function CutawayExplorer() {
                 </div>
               ))}
             </dl>
+            </div>
           </div>
 
           {workbenchRequested && (

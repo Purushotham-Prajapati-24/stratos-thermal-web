@@ -7,6 +7,7 @@ import { TechnicalFaqSection } from "../../components/sections/TechnicalFaqSecti
 import { RelatedSpecsNav } from "../../components/seo/RelatedSpecsNav";
 import { RouteBreadcrumbs } from "../../components/seo/RouteBreadcrumbs";
 import { ActionButton } from "../../components/ui/ActionButton";
+import { EngineeringAssetSlot } from "../../components/ui/EngineeringAssetSlot";
 import { ROUTE_AEO_SPECS } from "../../data/aeo";
 import { VALIDATION_FAQS } from "../../data/faq";
 import { buildRouteMetadata } from "../../lib/seo";
@@ -51,6 +52,27 @@ export default function ValidationPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <MatlabHeatSpreadChart />
             <DualZoneFlightChart />
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="MATLAB 4-panel lattice heat-spread reference plate"
+        className="border-b border-grid bg-surface py-16"
+      >
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
+              4-Panel MATLAB Lattice Heat-Spread Reference Plate
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Full transient conduction breakdown across the 20 mm periodic
+              Al-PCM cell tracking melt fraction, peak/mid-plane temperatures,
+              instantaneous melt rate, and core thermal gradient.
+            </p>
+          </div>
+          <div className="mt-6 max-w-5xl">
+            <EngineeringAssetSlot assetId="fig5_matlab" />
           </div>
         </div>
       </section>

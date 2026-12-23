@@ -546,10 +546,10 @@ export function EngineeringAssetSlot({
         {showImage ? (
           <Image
             src={asset.publicPath}
-            alt={asset.title}
+            alt={`Stratos Thermal ${asset.title} (${asset.aspectLabel})`}
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-contain p-2"
+            className="object-cover"
             onError={() => setImageMissing(true)}
           />
         ) : assetId === "fig1_isometric" ? (

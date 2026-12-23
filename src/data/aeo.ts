@@ -59,11 +59,11 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
   "/": {
     path: "/",
     pageName: "Overview",
-    title: "Passive Thermal Shielding for Aerospace",
+    title: "Stratos Thermal | Zero-Power Aerospace Thermal Shielding",
     description:
-      "Passive thermal shielding for aerospace electronics. Stratos Thermal combines aluminum lattices and phase change material to buffer cold without heaters.",
+      "Stratos Thermal builds zero-power passive thermal shielding for aerospace electronics using aluminum TPMS lattices and phase change material (PCM).",
     headline:
-      "Passive Thermal Shielding for Aerospace Electronics",
+      "Stratos Thermal Zero-Power Thermal Shielding for Aerospace",
     pageKind: "home",
     keywords: [
       "Stratos Thermal Technologies",
@@ -113,11 +113,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Technology",
     title: "4-Layer TPMS Gyroid & 1.5U Core Specs",
     description:
-      "Inspect STRATOS-1.5U (100x100x150 mm), 12 mm aerogel shell, DMLS AlSi10Mg 76% porous TPMS gyroid lattice, and 220 kJ/kg latent PCM specs.",
+      "Inspect Stratos Thermal STRATOS-1.5U (100x100x150 mm), 12 mm aerogel shell, DMLS AlSi10Mg 76% porous TPMS gyroid, and 220 kJ/kg PCM.",
     headline:
       "4-Layer Stratified Containment and TPMS Sheet Gyroid Hardware Architecture",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal STRATOS-1.5U specs",
       "TPMS sheet gyroid thermal conductivity",
       "DMLS AlSi10Mg lattice PCM",
       "1.5U CubeSat thermal enclosure CAD",
@@ -169,11 +170,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Defense & HAPS",
     title: "Himalayan UAV & HAPS Thermal Shielding",
     description:
-      "0 W passive thermal protection for Ladakh tactical UAVs, 17-23 km solar HAPS, LEO defense CubeSats, and MoD iDEX SPARK and ADITI programs.",
+      "Stratos Thermal 0 W passive protection for Ladakh UAVs, 17-23 km solar HAPS, LEO defense CubeSats, and MoD iDEX SPARK and ADITI pathways.",
     headline:
       "Zero-Power Sub-Zero Protection for Himalayan UAVs, Solar HAPS, and Defense CubeSats",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal defense UAV thermal shielding",
       "Himalayan UAV battery thermal protection",
       "Ladakh Siachen drone cold weather battery",
       "solar HAPS 17-23 km thermal management",
@@ -224,11 +226,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Balloon & Rockoon",
     title: "TIFR Balloon & Rockoon Thermal Roadmap",
     description:
-      "Stratospheric qualification along TIFR Hyderabad's 25-35 km recovery corridor scaling from STRATOS-DUAL rideshare to Rockoon upper-stage thermal protection.",
+      "Stratos Thermal qualification on TIFR Hyderabad 25-35 km balloons scaling from STRATOS-DUAL rideshare to Rockoon upper-stage shielding.",
     headline:
       "TIFR Hyderabad Stratospheric Qualification, Payload Hosting, and Rockoon Roadmap",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal stratospheric balloon testing",
       "TIFR National Balloon Facility Hyderabad",
       "STRATOS-DUAL stratospheric validation rig",
       "near-space payload hosting India",
@@ -279,11 +282,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Validation & IP",
     title: "MATLAB Lattice Validation & IP Roadmap",
     description:
-      "Verified 20 mm MATLAB heat-spread telemetry (99.7% melted at 58.0 s), dual-zone target curve, competitive matrix, and 2026-2028 Indian patent timeline.",
+      "Stratos Thermal 20 mm MATLAB heat-spread telemetry (99.7% melted at 58.0 s), dual-zone curve, competitive matrix, and 2026-2028 patent plan.",
     headline:
       "MATLAB Heat-Spread Telemetry, Competitive Matrix, and 2026-2028 IP Trajectory",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal MATLAB validation",
       "MATLAB TPMS PCM melt fraction simulation",
       "99.7% melted 58.0 s thermal model",
       "Indian Form 2 Provisional Patent aerospace",
@@ -334,7 +338,7 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Compare Architectures",
     title: "TPMS-PCM vs Kapton Heaters & LEO Compare",
     description:
-      "Compare Stratos TPMS-PCM vs active Kapton heaters, Al 3003 honeycomb vs DMLS TPMS gyroid, and TIFR stratospheric balloons vs LEO launches.",
+      "Compare Stratos Thermal TPMS-PCM vs active Kapton heaters, Al 3003 honeycomb vs DMLS TPMS gyroid, and TIFR balloons vs LEO launches.",
     headline:
       "Architecture Comparisons: TPMS-PCM vs. Active Heaters, Honeycomb, and LEO Launches",
     pageKind: "techArticle",
@@ -388,11 +392,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Engineering Glossary",
     title: "Aerospace TPMS & PCM Thermal Glossary",
     description:
-      "Authoritative definitions for STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance collapse, STRATOS-DUAL, and Rockoons.",
+      "Stratos Thermal aerospace glossary defining STRATOS-1.5U, TPMS Sheet Gyroid, latent PCM shielding, cold-soak impedance, and Rockoons.",
     headline:
       "Stratos Thermal Engineering Glossary: TPMS, PCM, 1.5U, and Near-Space Terms",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal glossary",
       "TPMS sheet gyroid definition",
       "Phase Change Material PCM aerospace",
       "STRATOS-1.5U meaning",
@@ -451,7 +456,7 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "Contact & Origin",
     title: "Contact Pranay Rao & VNR VJIET Dossier",
     description:
-      "Request CAD specs, Form 2 provisional summary, or TIFR Hyderabad rideshare details from Pranay Rao at Stratos Thermal, VNR VJIET Hyderabad.",
+      "Request Stratos Thermal CAD specs, Form 2 provisional summary, or TIFR Hyderabad rideshare details from Pranay Rao at VNR VJIET Hyderabad.",
     headline:
       "Stratos Thermal Technical Dossier Console and VNR VJIET Engineering Origin",
     pageKind: "contact",
@@ -495,11 +500,12 @@ export const ROUTE_AEO_SPECS: Record<RoutePath, RouteSeoAeoSpec> = {
     pageName: "3D CAD Cutaway",
     title: "Interactive 3D CAD Cutaway Workbench",
     description:
-      "Orbit the STRATOS-1.5U 3D cutaway showing the 12 mm Al 3003 TPMS gyroid, 220 kJ/kg paraffin PCM, 2S2P Li-ion pack, PC/104 stack, and nadir optics.",
+      "Orbit the Stratos Thermal STRATOS-1.5U 3D cutaway showing the 12 mm Al 3003 TPMS gyroid, 220 kJ/kg PCM, 2S2P Li-ion pack, and optics.",
     headline:
       "STRATOS-1.5U Interactive 3D Enclosure CAD Cutaway and Subsystems",
     pageKind: "techArticle",
     keywords: [
+      "Stratos Thermal 3D CAD cutaway",
       "STRATOS-1.5U 3D CAD cutaway",
       "TPMS gyroid WebGL visualization",
       "Marching cubes sheet gyroid",

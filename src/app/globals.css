@@ -137,7 +137,7 @@
 
   --font-display: var(--font-archivo), system-ui, sans-serif;
   --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
 }
 
 @layer base {

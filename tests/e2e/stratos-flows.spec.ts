@@ -43,6 +43,28 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     });
   }
 
+  test("shows the homepage 3D fallback, preserves technical content, and loads the viewer on request", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(
+      page.getByText("Interactive 3D model · STRATOS-1.5U"),
+    ).toBeVisible();
+    await expect(page.getByTestId("stratos-3d-workbench")).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: "Open full CAD workstation" }),
+    ).toHaveAttribute("href", "/cutaway");
+    await expect(
+      page.getByRole("button", { name: /Mode 2: Stratospheric Cold-Soak/i }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    await page.getByRole("button", { name: "Load interactive 3D model" }).click();
+    await expect(page.getByTestId("stratos-3d-workbench")).toBeVisible({
+      timeout: 15000,
+    });
+  });
+
   test("interactive cutaway mode, heater sandbox, charts table, engineer attribution, and inquiry receipt work end-to-end", async ({
     page,
   }) => {
@@ -52,7 +74,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     await expect(page.getByText("Mechanical Engineer", { exact: true }).first()).toBeVisible();
 
     // Cutaway mode toggle & interactive 3D workbench controls
-    await page.getByRole("tab", { name: /Mode 1: Ascent Charging/i }).click();
+    await page.getByRole("button", { name: /Mode 1: Ascent Charging/i }).click();
     await expect(page.getByText("+15C to +30C Endothermic Melt")).toBeVisible();
     const workbench = page.getByTestId("stratos-3d-workbench");
     await expect(workbench).toBeVisible();
@@ -256,6 +278,7 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
         "rgb(242, 241, 236)",
+        { timeout: 12000 },
       );
       await checkContrastOnPage();
     }
@@ -282,17 +305,19 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
     expect(robotsBody).toContain("Disallow: /api/");
     expect(robotsBody).toContain("User-Agent: GPTBot");
     expect(robotsBody).toContain(
-      "Sitemap: https://stratos-thermal-web.vercel.app/sitemap.xml",
+      "Sitemap: https://stratos.thermal.purush.dev/sitemap.xml",
     );
+    expect(robotsBody).not.toContain("stratos-thermal-web.vercel.app");
 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     const sitemapBody = await sitemapRes.text();
-    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/technology");
-    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/cutaway");
-    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/validation");
-    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/compare");
-    expect(sitemapBody).toContain("https://stratos-thermal-web.vercel.app/glossary");
+    expect(sitemapBody).toContain("https://stratos.thermal.purush.dev/technology");
+    expect(sitemapBody).toContain("https://stratos.thermal.purush.dev/cutaway");
+    expect(sitemapBody).toContain("https://stratos.thermal.purush.dev/validation");
+    expect(sitemapBody).toContain("https://stratos.thermal.purush.dev/compare");
+    expect(sitemapBody).toContain("https://stratos.thermal.purush.dev/glossary");
+    expect(sitemapBody).not.toContain("stratos-thermal-web.vercel.app");
 
     const feedRes = await request.get("/feed.xml");
     expect(feedRes.status()).toBe(200);
@@ -312,13 +337,17 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
 
     const llmsRes = await request.get("/llms.txt");
     expect(llmsRes.status()).toBe(200);
-    expect(await llmsRes.text()).toContain(
-      "https://stratos-thermal-web.vercel.app/llms-full.txt",
+    const llmsBody = await llmsRes.text();
+    expect(llmsBody).toContain(
+      "https://stratos.thermal.purush.dev/llms-full.txt",
     );
+    expect(llmsBody).not.toContain("stratos-thermal-web.vercel.app");
 
     const llmsFullRes = await request.get("/llms-full.txt");
     expect(llmsFullRes.status()).toBe(200);
-    expect(await llmsFullRes.text()).toContain("MATLAB");
+    const llmsFullBody = await llmsFullRes.text();
+    expect(llmsFullBody).toContain("MATLAB");
+    expect(llmsFullBody).not.toContain("stratos-thermal-web.vercel.app");
 
     const readmeHeaderRes = await request.get("/images/README.txt");
     expect(readmeHeaderRes.headers()["x-robots-tag"]).toContain("noindex");
@@ -337,11 +366,11 @@ test.describe("Stratos Thermal Web Platform Flows", () => {
       const canonical = await page
         .locator('link[rel="canonical"]')
         .getAttribute("href");
-      const expectedCanonical =
+      expect(canonical).toBe(
         route === "/"
-          ? "https://stratos-thermal-web.vercel.app"
-          : `https://stratos-thermal-web.vercel.app${route}`;
-      expect(canonical).toBe(expectedCanonical);
+          ? "https://stratos.thermal.purush.dev"
+          : `https://stratos.thermal.purush.dev${route}`,
+      );
 
       const description = await page
         .locator('meta[name="description"]')

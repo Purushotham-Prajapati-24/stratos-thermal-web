@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import Script from "next/script";
 import { MotionConfig } from "motion/react";
 import { TacticalFooter } from "@/components/layout/TacticalFooter";
@@ -28,13 +28,7 @@ const ibmPlexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600"],
   variable: "--font-ibm-plex-sans",
   display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
+  preload: false,
 });
 
 const gscVerification =
@@ -90,7 +84,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${archivo.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${archivo.variable} ${ibmPlexSans.variable}`}
     >
       <body className="min-h-[100dvh] bg-canvas text-ink-primary antialiased flex flex-col">
         <Script src="/theme-init.js" strategy="beforeInteractive" />

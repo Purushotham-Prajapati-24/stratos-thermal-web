@@ -26,6 +26,8 @@ import {
   INDEXNOW_KEY,
   SITE_URL,
 } from "@/lib/seo";
+import sitemap from "@/app/sitemap";
+import { GET as getFeedXml } from "@/app/feed.xml/route";
 
 const FAQ_MAP: Record<RoutePath, readonly FaqEntry[]> = {
   "/": HOME_FAQS,
@@ -80,6 +82,17 @@ describe("SEO, GEO & AEO Governance Verification", () => {
       );
       const ogImages = meta.openGraph?.images as Array<{ url: string }>;
       assert.equal(ogImages[0]?.url, getOgImageUrl(route));
+      if (route === "/") {
+        assert.ok(
+          renderedTitle.startsWith("Stratos Thermal"),
+          `Homepage title must front-load brand: ${renderedTitle}`,
+        );
+        assert.equal(
+          renderedTitle.indexOf("Stratos Thermal"),
+          renderedTitle.lastIndexOf("Stratos Thermal"),
+          `Homepage title must not duplicate brand: ${renderedTitle}`,
+        );
+      }
     }
   });
 
@@ -94,6 +107,8 @@ describe("SEO, GEO & AEO Governance Verification", () => {
     assert.ok(types.has("Person"));
     assert.ok(types.has("ResearchProject"));
 
+    const website = nodes.find((node) => node["@type"] === "WebSite");
+    assert.equal(website?.alternateName, "Stratos Thermal");
     const person = nodes.find((node) => node["@type"] === "Person");
     assert.equal(person?.name, AUTHOR_NAME);
     assert.equal(person?.alternateName, AUTHOR_ALT_NAME);
@@ -155,6 +170,26 @@ describe("SEO, GEO & AEO Governance Verification", () => {
     }
   });
 
+  it("includes lastModified on sitemap entries and Dublin Core creator in RSS feed", async () => {
+    const entries = sitemap();
+    assert.equal(entries.length, ALL_ROUTE_PATHS.length);
+    for (const entry of entries) {
+      assert.ok(entry.lastModified instanceof Date, `Missing lastModified on ${entry.url}`);
+      if (entry.url.endsWith("/technology") || entry.url.endsWith("/cutaway")) {
+        assert.ok((entry.images?.length ?? 0) >= 5, `Expected CAD images in sitemap for ${entry.url}`);
+      }
+      if (entry.url.endsWith("/validation")) {
+        assert.ok(entry.images?.some((img) => img.endsWith("/images/fig5_matlab.png")));
+      }
+    }
+
+    const res = getFeedXml();
+    assert.equal(res.status, 200);
+    const xml = await res.text();
+    assert.ok(xml.includes("<dc:creator>Pranay Rao</dc:creator>"));
+    assert.equal(xml.includes(".example"), false);
+  });
+
   it("ships IndexNow verification key file, robots.ts disallow rules, and clean llms.txt / llms-full.txt", () => {
     const rootDir = process.cwd();
     const keyFile = fs
@@ -165,6 +200,11 @@ describe("SEO, GEO & AEO Governance Verification", () => {
     for (const iconFile of ["favicon.ico", "icon-48.png", "icon-96.png", "icon-192.png", "apple-touch-icon.png", "icon.svg"]) {
       const stat = fs.statSync(path.join(rootDir, "public", iconFile));
       assert.ok(stat.size > 100, `Missing or empty public/${iconFile}`);
+    }
+
+    for (const figFile of ["fig1_isometric.png", "fig2_front.png", "fig3_top.png", "fig4_side.png", "fig5_matlab.png"]) {
+      const stat = fs.statSync(path.join(rootDir, "public", "images", figFile));
+      assert.ok(stat.size > 10000, `Missing or undersized public/images/${figFile}`);
     }
 
     const robotsSrc = fs.readFileSync(

@@ -33,7 +33,7 @@ export function HeroSection({ heading }: HeroSectionProps) {
 
             {heading ?? (
               <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink-primary leading-[1.03] sm:text-5xl lg:text-[54px]">
-                Passive Thermal Shielding for Aerospace Electronics
+                Stratos Thermal Zero-Power Thermal Shielding
               </h1>
             )}
 

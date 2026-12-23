@@ -19,13 +19,16 @@ export function GET() {
   const itemsXml = ALL_ROUTE_PATHS.map((path) => {
     const spec = ROUTE_AEO_SPECS[path];
     const url = getCanonicalUrl(path);
+    const itemTitle = spec.title.includes("Stratos Thermal")
+      ? spec.title
+      : `${spec.title} | ${SITE_NAME}`;
     return [
       "    <item>",
-      `      <title>${escapeXml(`${spec.title} | ${SITE_NAME}`)}</title>`,
+      `      <title>${escapeXml(itemTitle)}</title>`,
       `      <link>${escapeXml(url)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
       `      <description>${escapeXml(spec.tldrAnswer)}</description>`,
-      `      <author>contact@stratosthermal.example (${escapeXml(AUTHOR_NAME)})</author>`,
+      `      <dc:creator>${escapeXml(AUTHOR_NAME)}</dc:creator>`,
       `      <category>${escapeXml(spec.pageName)}</category>`,
       `      <pubDate>${pubDate}</pubDate>`,
       "    </item>",
@@ -33,7 +36,7 @@ export function GET() {
   }).join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(SITE_NAME)} - Engineering Specifications &amp; Validation</title>
     <link>${escapeXml(SITE_URL)}</link>

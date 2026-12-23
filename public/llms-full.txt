@@ -5,10 +5,11 @@
 - Architecture Comparisons: https://stratos.thermal.purush.dev/compare
 - Engineering Glossary: https://stratos.thermal.purush.dev/glossary
 - Syndication Feed: https://stratos.thermal.purush.dev/feed.xml
+- CAD & Validation Figures: https://stratos.thermal.purush.dev/images/fig1_isometric.png, /images/fig2_front.png, /images/fig3_top.png, /images/fig4_side.png, /images/fig5_matlab.png
 - Lead Engineer & Sole Inventor: Pranay Rao (Pranay Rao Shirsat), Mechanical Engineer
 - Incubation Base: VNR Vignana Jyothi Institute of Engineering and Technology (VNR VJIET), Bachupally / Pragathi Nagar, Hyderabad, Telangana, India (est. 1995, 21-acre campus, NAAC A++ 3.68/4.0, NIRF Engineering 151-200)
 - IP Anchor: Form 2 Indian Provisional Patent Specification drafted 9 September 2026 ("Zero-Power Passive Thermal Regulation Apparatus and Enclosure for High-Altitude Stratospheric Payloads")
-- Publication Dates: Published 2026-09-09 | Last Updated 2026-12-02
+- Publication Dates: Published 2026-09-09 | Last Updated 2026-12-15
 
 ---
 
